@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Maison de Kergoadic · gîte à Lennon, au cœur du Finistère</title>
-<meta name="description" content="La Maison de Kergoadic, longère en pierre et grand jardin à Lennon, au centre du Finistère. Ouverte toute l'année, à 40 minutes de Quimper, Brest et Morlaix.">
+<meta name="description" content="La Maison de Kergoadic, longère en pierre et grand jardin à Lennon, au centre du Finistère. Ouverte toute l'année, à 40 minutes de Quimper et Brest.">
 <meta name="robots" content="noindex">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Maison de Kergoadic · Lennon, Finistère">
@@ -13,68 +13,70 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"VacationRental","name":"Maison de Kergoadic","description":"Longère en pierre avec grand jardin à Lennon, au centre du Finistère, ouverte toute l'année.","address":{"@type":"PostalAddress","addressLocality":"Lennon","postalCode":"29190","addressRegion":"Bretagne","addressCountry":"FR"},"geo":{"@type":"GeoCoordinates","latitude":48.1967,"longitude":-3.8986},"containsPlace":{"@type":"Accommodation","additionalType":"EntirePlace","amenityFeature":[{"@type":"LocationFeatureSpecification","name":"Jardin","value":true},{"@type":"LocationFeatureSpecification","name":"Terrasse","value":true},{"@type":"LocationFeatureSpecification","name":"Cuisine équipée","value":true}]}}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Federo&family=Josefin+Sans:wght@300;400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@300;400;600&family=Lora:ital,wght@0,400;0,500;1,400&display=swap">
 <style>
 :root{
-  --laiton:#b8955a; --laiton-clair:#d8c49a; --laiton-fonce:#8a6a35;
-  --ardoise:#23343f; --ardoise-2:#3e5666; --brume:#dfe5e8;
-  --lin:#f1ede6; --blanc:#fff; --encre:#1f262b;
-  --display:"Federo","Josefin Sans","Futura","Century Gothic",sans-serif;
-  --body:"Josefin Sans","Futura","Century Gothic","Helvetica Neue",Arial,sans-serif;
+  /* couleurs du site n°1 (Grand Large) : ocre laiton, ardoise bleue, lin */
+  --laiton:#c19e60;
+  --ardoise:#a3afb7; --brume:#dcd8d0;
+  --lin:#edeae5; --blanc:#fff; --encre:#2a2b2e; --accent-txt:#7d6230;
+  /* charte graphique n°1 · Ocre & Ardoise : Josefin Sans en capitales fines pour les titres, Lora pour les textes */
+  --display:"Josefin Sans","Futura","Century Gothic",sans-serif;
+  --body:"Lora",Georgia,serif;
   --ease:cubic-bezier(.2,.7,.2,1);
   color-scheme:light;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:76px}
-body{background:var(--blanc);color:var(--encre);font-family:var(--body);font-weight:300;font-size:18px;line-height:1.7;margin:0;overflow-x:hidden}
+body{background:var(--blanc);color:var(--encre);font-family:var(--body);font-weight:400;font-size:17px;line-height:1.7;margin:0;overflow-x:hidden}
 img{display:block;max-width:100%}
 a{color:inherit}
 .gut{padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
-h1,h2,h3{font-family:var(--display);font-weight:400;text-transform:uppercase;letter-spacing:.02em;text-wrap:balance;margin:0;line-height:1.04}
-.sub{font-size:17px;letter-spacing:.06em;margin:14px 0 0;font-weight:400}
+h1,h2,h3{font-family:var(--display);font-weight:300;text-transform:uppercase;letter-spacing:.08em;text-wrap:balance;margin:0;line-height:1.04}
+.sub{font-family:var(--body);font-style:italic;font-size:18px;letter-spacing:0;margin:14px 0 0;font-weight:400}
 .rule{display:block;width:34px;height:3px;background:currentColor;margin:26px auto}
-.btn{display:inline-flex;align-items:center;min-height:44px;background:var(--laiton-fonce);color:var(--blanc);font-family:var(--display);font-size:16px;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;padding:9px 22px;border:0;cursor:pointer;transition:background-color .2s var(--ease)}
-.btn:hover{background:var(--ardoise)}
+.btn{display:inline-flex;align-items:center;min-height:44px;background:var(--encre);color:var(--lin);font-family:var(--display);font-weight:600;font-size:15px;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;padding:9px 22px;border:0;cursor:pointer;transition:background-color .2s var(--ease)}
+.btn:hover{background:var(--accent-txt);color:var(--blanc)}
 .btn.clair{background:var(--lin);color:var(--encre)}
-.btn.clair:hover{background:var(--laiton-clair)}
+.btn.clair:hover{background:var(--ardoise)}
 :focus-visible{outline:2px solid var(--laiton);outline-offset:3px}
 /* contenu à fournir par la propriétaire : visible dans l'aperçu */
 .afournir{background:repeating-linear-gradient(135deg,transparent 0 6px,rgba(184,149,90,.14) 6px 12px);outline:1px dashed var(--laiton);outline-offset:2px}
-.afournir-tag{display:inline-block;font-family:var(--body);font-weight:600;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--laiton-fonce);background:var(--lin);padding:2px 8px;margin-left:6px;vertical-align:middle}
-.apercu{position:fixed;z-index:40;left:max(12px,env(safe-area-inset-left,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px));background:var(--ardoise);color:var(--lin);font-size:12px;letter-spacing:.08em;padding:6px 12px}
+.afournir-tag{display:inline-block;font-family:var(--body);font-weight:600;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent-txt);background:var(--lin);padding:2px 8px;margin-left:6px;vertical-align:middle}
+.apercu{position:fixed;z-index:40;left:max(12px,env(safe-area-inset-left,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px));background:var(--encre);color:var(--lin);font-size:12px;letter-spacing:.08em;padding:6px 12px}
 
 /* en-tête */
 .top{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.96);backdrop-filter:saturate(1.2);border-bottom:1px solid var(--lin)}
 .top .in{max-width:1280px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:20px;padding-block:12px}
-.brand{font-family:var(--display);font-size:26px;letter-spacing:.08em;line-height:1;text-transform:uppercase;color:var(--ardoise);text-decoration:none;text-align:center}
-.brand small{display:block;font-family:var(--body);font-size:10px;letter-spacing:.3em;margin-top:5px;color:var(--laiton-fonce);font-weight:600}
-.top nav{display:flex;align-items:center;gap:22px;font-family:var(--display);font-size:14px;letter-spacing:.06em;text-transform:uppercase}
+.brand{font-family:var(--display);font-weight:300;font-size:24px;letter-spacing:.32em;line-height:1;text-transform:uppercase;color:var(--encre);text-decoration:none;text-align:center}
+.brand small{display:block;font-family:var(--body);font-size:10px;letter-spacing:.3em;margin-top:5px;color:var(--accent-txt);font-weight:600}
+.top nav{display:flex;align-items:center;gap:22px;font-family:var(--display);font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase}
 .top nav > a:not(.btn){color:var(--encre);text-decoration:none;padding:10px 0;position:relative}
 .top nav > a:not(.btn)::after{content:"";position:absolute;left:0;right:0;bottom:4px;height:2px;background:var(--laiton);transform:scaleX(0);transition:transform .25s var(--ease)}
 .top nav > a:not(.btn):hover::after,.top nav > a[aria-current]::after{transform:scaleX(1)}
 .menu{display:none;position:relative}
-.menu summary{list-style:none;cursor:pointer;min-height:44px;display:flex;align-items:center;padding:0 12px;border:1px solid var(--ardoise);color:var(--ardoise)}
+.menu summary{list-style:none;cursor:pointer;min-height:44px;display:flex;align-items:center;padding:0 12px;border:1px solid var(--encre);color:var(--encre)}
 .menu summary::-webkit-details-marker{display:none}
 .menu-liens{position:absolute;right:0;top:calc(100% + 8px);background:var(--blanc);border:1px solid var(--lin);box-shadow:0 12px 30px rgba(31,38,43,.12);display:grid;min-width:220px}
 .menu-liens a{padding:12px 18px;text-decoration:none;color:var(--encre);border-bottom:1px solid var(--lin)}
 
 /* accueil */
-.band{height:18px;background:linear-gradient(90deg,var(--ardoise) 0 60%,var(--laiton) 60%)}
+.band{height:22px;background:var(--laiton)}
 .hero{position:relative;height:min(88vh,860px);min-height:480px;display:flex;align-items:flex-end;justify-content:center;color:var(--blanc);text-align:center;overflow:hidden}
 .hero > img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 60%}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(23,32,39,.72) 0%,rgba(23,32,39,.18) 55%,transparent 100%)}
 .hero .in{position:relative;z-index:1;padding-block:0 10vh}
-.hero h1{font-size:clamp(56px,11vw,160px);letter-spacing:.05em;text-shadow:0 2px 40px rgba(0,0,0,.25)}
+.hero h1{font-size:clamp(44px,9vw,136px);letter-spacing:.14em;text-shadow:0 2px 40px rgba(0,0,0,.25)}
 .hero .sub{font-size:clamp(16px,1.6vw,20px);text-shadow:0 1px 12px rgba(0,0,0,.35)}
-.annee{display:inline-block;margin-top:22px;border:1px solid var(--laiton-clair);color:var(--laiton-clair);font-family:var(--display);font-size:15px;letter-spacing:.14em;text-transform:uppercase;padding:8px 16px}
+.annee{display:inline-block;margin-top:22px;border:1px solid rgba(255,255,255,.8);color:var(--blanc);background:rgba(47,46,46,.25);font-family:var(--display);font-size:15px;letter-spacing:.14em;text-transform:uppercase;padding:8px 16px}
 
 /* bandeau « en ce moment » */
-.moment{background:var(--ardoise);color:var(--lin)}
+.moment{background:var(--ardoise);color:var(--encre)}
 .moment .in{max-width:1280px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:0}
-.moment .case{padding:22px 18px;border-left:1px solid rgba(241,237,230,.14);min-width:0}
+.moment .case{padding:22px 18px;border-left:1px solid rgba(255,255,255,.45);min-width:0}
 .moment .case:first-child{border-left:0}
-.moment .lbl{display:block;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--laiton-clair);font-weight:600}
-.moment .val{display:block;font-family:var(--display);font-size:22px;letter-spacing:.04em;text-transform:uppercase;line-height:1.25;margin-top:6px}
+.moment .lbl{display:block;font-family:var(--display);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--encre);font-weight:600}
+.moment .val{display:block;color:var(--blanc);text-shadow:0 1px 2px rgba(47,46,46,.35);font-family:var(--display);font-size:22px;letter-spacing:.04em;text-transform:uppercase;line-height:1.25;margin-top:6px}
 
 /* moitié photo, moitié texte */
 .split{display:grid;grid-template-columns:1fr 1fr;min-height:min(88vh,820px)}
@@ -83,26 +85,26 @@ h1,h2,h3{font-family:var(--display);font-weight:400;text-transform:uppercase;let
 .split .txt{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding-block:80px;min-width:0}
 .split .txt .inner{max-width:470px}
 .split.rev > figure{order:2}
-.split > figure img.facade{height:150%;object-position:50% 0}
+.split > figure img.facade{height:180%;object-position:50% 0}
 .split h2,.split h3{font-size:clamp(38px,4.4vw,64px)}
 .split p{margin:0 0 1em}
 .btns{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:18px}
-.c-blanc{background:var(--blanc)} .c-blanc h2,.c-blanc h3{color:var(--ardoise)} .c-blanc .rule{color:var(--laiton)}
-.c-lin{background:var(--lin)} .c-lin h2,.c-lin h3{color:var(--laiton-fonce)} .c-lin .rule{color:var(--laiton)}
-.c-ardoise{background:var(--ardoise);color:var(--lin)} .c-ardoise h2,.c-ardoise h3{color:var(--laiton-clair)} .c-ardoise .rule{color:var(--laiton)}
-.c-laiton{background:var(--laiton);color:var(--encre)} .c-laiton h2,.c-laiton h3{color:var(--ardoise)} .c-laiton .rule{color:var(--ardoise)}
+.c-blanc{background:var(--blanc)} .c-blanc h2,.c-blanc h3{color:var(--laiton)} .c-blanc .rule{color:var(--laiton)}
+.c-lin{background:var(--lin)} .c-lin h2,.c-lin h3{color:var(--accent-txt)} .c-lin .rule{color:var(--laiton)}
+.c-ardoise{background:var(--ardoise);color:var(--encre)} .c-ardoise h2,.c-ardoise h3{color:var(--blanc)} .c-ardoise .rule{color:var(--blanc)}
+.c-laiton{background:var(--laiton);color:var(--encre)} .c-laiton h2,.c-laiton h3{color:var(--blanc)} .c-laiton .rule{color:var(--blanc)}
 .facts{list-style:none;padding:0;margin:8px auto 0;display:grid;grid-template-columns:1fr 1fr;gap:2px;font-size:15px;max-width:420px}
-.facts li{background:rgba(255,255,255,.08);padding:12px 8px;line-height:1.3}
+.facts li{background:rgba(255,255,255,.55);padding:12px 8px;line-height:1.3}
 .c-blanc .facts li,.c-lin .facts li{background:var(--lin)}
 .facts b{display:block;font-family:var(--display);font-weight:400;font-size:26px;letter-spacing:.02em}
 
 /* titres de section */
 .head{text-align:center;padding-block:100px 64px}
-.head h2{font-size:clamp(42px,6vw,84px);color:var(--ardoise)}
+.head h2{font-size:clamp(42px,6vw,84px);color:var(--laiton)}
 .head .rule{color:var(--laiton)}
 .head p{max-width:56ch;margin:0 auto}
-.head .kicker{display:block;font-size:13px;letter-spacing:.24em;text-transform:uppercase;color:var(--laiton-fonce);font-weight:600;margin-bottom:14px}
-.head.sombre{background:var(--ardoise);color:var(--lin)} .head.sombre h2{color:var(--laiton-clair)} .head.sombre .kicker{color:var(--laiton-clair)}
+.head .kicker{display:block;font-family:var(--display);font-size:13px;letter-spacing:.24em;text-transform:uppercase;color:var(--accent-txt);font-weight:600;margin-bottom:14px}
+.head.sombre{background:var(--ardoise);color:var(--encre)} .head.sombre h2{color:var(--blanc)} .head.sombre .kicker{color:var(--encre)} .head.sombre .rule{color:var(--blanc)}
 
 .room-meta{list-style:none;padding:0;margin:20px 0 0;display:flex;flex-wrap:wrap;justify-content:center;gap:8px 18px;font-size:14px;letter-spacing:.1em;text-transform:uppercase;font-weight:400}
 
@@ -110,11 +112,11 @@ h1,h2,h3{font-family:var(--display);font-weight:400;text-transform:uppercase;let
 .attentions{background:var(--lin);padding-bottom:110px}
 .att-grille{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
 .att{background:var(--blanc);border-top:3px solid var(--laiton);padding:28px 26px 24px;display:flex;flex-direction:column}
-.att .ico{width:44px;height:44px;color:var(--laiton-fonce)}
-.att h3{font-size:24px;color:var(--ardoise);margin-top:16px}
+.att .ico{width:44px;height:44px;color:var(--accent-txt)}
+.att h3{font-size:24px;color:var(--encre);margin-top:16px}
 .att p{margin:10px 0 0;font-size:16px;line-height:1.6}
 .att details{margin-top:14px;border-top:1px solid var(--lin);padding-top:10px}
-.att summary{cursor:pointer;min-height:44px;display:flex;align-items:center;justify-content:space-between;font-family:var(--display);text-transform:uppercase;letter-spacing:.06em;font-size:14px;color:var(--laiton-fonce);list-style:none}
+.att summary{cursor:pointer;min-height:44px;display:flex;align-items:center;justify-content:space-between;font-family:var(--display);text-transform:uppercase;letter-spacing:.06em;font-size:14px;color:var(--accent-txt);list-style:none}
 .att summary::-webkit-details-marker{display:none}
 .att summary::after{content:"+";font-size:22px;transition:transform .2s var(--ease)}
 .att details[open] summary::after{transform:rotate(45deg)}
@@ -123,30 +125,30 @@ h1,h2,h3{font-family:var(--display);font-weight:400;text-transform:uppercase;let
 
 /* alentours */
 .alentours{background:var(--blanc)}
-.jour{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:1.25fr 1fr;background:var(--ardoise);color:var(--lin)}
+.jour{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:1.25fr 1fr;background:var(--laiton);color:var(--encre)}
 .jour figure{margin:0;position:relative;min-height:420px;overflow:hidden}
 .jour figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .5s var(--ease),transform 6s linear}
 .jour .txt{padding:44px 40px;display:flex;flex-direction:column;justify-content:center}
-.jour .lbl{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--laiton-clair);font-weight:600}
+.jour .lbl{font-family:var(--display);font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--encre);font-weight:600}
 .jour h3{font-size:clamp(32px,3.4vw,48px);color:var(--blanc);margin-top:12px}
-.jour .dist{font-family:var(--display);color:var(--laiton-clair);letter-spacing:.08em;text-transform:uppercase;margin-top:10px}
+.jour .dist{font-family:var(--display);color:var(--encre);letter-spacing:.08em;text-transform:uppercase;margin-top:10px}
 .jour p{margin:14px 0 0}
 .jour .nav{display:flex;gap:10px;margin-top:26px;align-items:center}
-.jour .nav button{width:44px;height:44px;border:1px solid var(--laiton-clair);background:transparent;color:var(--laiton-clair);font-size:20px;cursor:pointer}
-.jour .nav button:hover{background:var(--laiton);color:var(--ardoise)}
+.jour .nav button{width:44px;height:44px;border:1px solid var(--blanc);background:transparent;color:var(--blanc);font-size:20px;cursor:pointer}
+.jour .nav button:hover{background:var(--blanc);color:var(--encre)}
 .jour .nav span{font-size:14px;letter-spacing:.1em;margin-left:6px}
 .filtres{max-width:1180px;margin:56px auto 22px;display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
-.filtres button{min-height:44px;padding:8px 18px;border:1px solid var(--ardoise);background:var(--blanc);color:var(--ardoise);font-family:var(--display);font-size:14px;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;transition:background-color .2s var(--ease),color .2s var(--ease)}
-.filtres button[aria-pressed="true"]{background:var(--ardoise);color:var(--lin)}
+.filtres button{min-height:44px;padding:8px 18px;border:1px solid var(--accent-txt);background:var(--blanc);color:var(--encre);font-family:var(--display);font-size:14px;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;transition:background-color .2s var(--ease),color .2s var(--ease)}
+.filtres button[aria-pressed="true"]{background:var(--accent-txt);color:var(--blanc)}
 .acts{max-width:1180px;margin:0 auto;list-style:none;padding:0 0 110px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .act{border:1px solid var(--brume);padding:22px 22px 20px;display:grid;grid-template-columns:auto 1fr;gap:4px 16px;align-items:start;transition:border-color .2s var(--ease),transform .2s var(--ease)}
 .act:hover{border-color:var(--laiton)}
 .act[hidden]{display:none}
-.act .km{grid-row:span 3;font-family:var(--display);font-size:28px;line-height:1;color:var(--laiton-fonce);min-width:62px;text-align:center}
+.act .km{grid-row:span 3;font-family:var(--display);font-size:28px;line-height:1;color:var(--accent-txt);min-width:62px;text-align:center}
 .act .km small{display:block;font-family:var(--body);font-size:12px;letter-spacing:.1em;color:var(--encre);margin-top:4px}
-.act h3{font-size:20px;color:var(--ardoise)}
+.act h3{font-size:20px;color:var(--encre)}
 .act p{margin:0;font-size:15px;line-height:1.5}
-.act .cat{font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:var(--ardoise-2)}
+.act .cat{font-family:var(--display);font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:var(--accent-txt)}
 
 /* jardins */
 .jardins-grille{display:grid;grid-template-columns:repeat(3,1fr)}
@@ -161,61 +163,65 @@ h1,h2,h3{font-family:var(--display);font-weight:400;text-transform:uppercase;let
 .saisons-grille{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
 .saison{background:var(--blanc);padding:28px 24px;border-top:3px solid var(--brume);transition:border-color .3s var(--ease)}
 .saison.maintenant{border-color:var(--laiton);box-shadow:0 14px 34px rgba(31,38,43,.08)}
-.saison h3{font-size:26px;color:var(--ardoise)}
-.saison .now{display:none;font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;color:var(--laiton-fonce);margin-bottom:8px}
+.saison h3{font-size:26px;color:var(--accent-txt)}
+.saison .now{display:none;font-family:var(--display);font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;color:var(--accent-txt);margin-bottom:8px}
 .saison.maintenant .now{display:block}
 .saison p{margin:10px 0 0;font-size:16px;line-height:1.6}
 
-/* questions */
-.faq{padding-bottom:100px}
-.faq-liste{max-width:820px;margin:0 auto}
-.faq details{border-bottom:1px solid var(--brume)}
-.faq summary{cursor:pointer;min-height:56px;display:flex;align-items:center;justify-content:space-between;gap:16px;font-family:var(--display);font-size:20px;text-transform:uppercase;letter-spacing:.03em;color:var(--ardoise);list-style:none;padding:12px 0}
+/* questions : composant du site n°1 (Grand Large) */
+.faq{text-align:center;padding-block:96px;background:var(--lin);color:var(--encre)}
+.faq h2{font-size:clamp(36px,4.4vw,60px);color:var(--accent-txt)}
+.faq .rule{color:var(--laiton)}
+.faq-liste{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;max-width:1080px;margin:0 auto;text-align:left;align-items:start}
+.faq details{background:var(--blanc);border-top:3px solid var(--laiton)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:44px;padding:20px 24px;font-size:17px;font-weight:600;letter-spacing:.02em}
 .faq summary::-webkit-details-marker{display:none}
-.faq summary::after{content:"+";color:var(--laiton-fonce);font-size:26px;transition:transform .2s var(--ease)}
+.faq summary::after{content:"+";font-family:var(--display);font-size:26px;line-height:1;color:var(--accent-txt);transition:transform .2s ease-out}
 .faq details[open] summary::after{transform:rotate(45deg)}
-.faq details p{margin:0 0 20px}
+.faq summary:focus-visible{outline:2px solid var(--accent-txt);outline-offset:-2px}
+.faq details p{margin:0;padding:0 24px 22px;line-height:1.65}
+@media (max-width:767.98px){.faq{padding-block:64px}.faq-liste{grid-template-columns:1fr}}
 
 /* réserver */
 .book{display:grid;grid-template-columns:1fr 1fr}
 .book > figure{margin:0;position:relative;min-height:560px;overflow:hidden}
 .book > figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.book .txt{background:var(--laiton);color:var(--encre);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding-block:80px;min-width:0}
-.book h2{font-size:clamp(40px,5vw,72px);color:var(--ardoise)}
-.book .rule{color:var(--ardoise)}
+.book .txt{background:var(--ardoise);color:var(--encre);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding-block:80px;min-width:0}
+.book h2{font-size:clamp(40px,5vw,72px);color:var(--blanc)}
+.book .rule{color:var(--blanc)}
 .book p{max-width:40ch;margin:0 0 10px}
 .book .btn.clair{background:var(--blanc)}
 
 /* venir : carte */
-.venir{background:var(--ardoise);color:var(--lin);padding-block:100px}
+.venir{background:var(--lin);color:var(--encre);padding-block:100px}
 .venir .in{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:1.5fr 1fr;gap:48px;align-items:center}
-.venir h2{font-size:clamp(38px,4.6vw,64px);color:var(--laiton-clair)}
+.venir h2{font-size:clamp(38px,4.6vw,64px);color:var(--laiton)}
 .venir .rule{color:var(--laiton);margin-left:0}
 .carte{width:100%;height:auto;display:block}
-.carte .mer{fill:#2b3f4c}
-.carte .voisins{fill:#33495a}
-.carte .terre{fill:#e9e3d8;stroke:#c9bfae;stroke-width:.6}
+.carte .mer{fill:#a3afb7}
+.carte .voisins{fill:#b7c0c6}
+.carte .terre{fill:#fff;stroke:#d6cfc2;stroke-width:.6}
 .carte .route{fill:none;stroke:var(--laiton);stroke-width:2;stroke-dasharray:4 5;opacity:.85}
 .carte .route.dessine{stroke-dasharray:var(--len);stroke-dashoffset:var(--len)}
 .carte .route.on{stroke-width:3.5;opacity:1}
-.carte .ville{fill:var(--ardoise);stroke:#e9e3d8;stroke-width:1.5}
-.carte text{font-family:var(--display);font-size:14px;fill:var(--ardoise);letter-spacing:.06em;text-transform:uppercase;paint-order:stroke;stroke:#e9e3d8;stroke-width:3px;stroke-linejoin:round}
-.carte .pin path{fill:var(--laiton-fonce)}
+.carte .ville{fill:var(--encre);stroke:#fff;stroke-width:1.5}
+.carte text{font-family:var(--display);font-size:14px;fill:var(--encre);letter-spacing:.06em;text-transform:uppercase;paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round}
+.carte .pin path{fill:var(--accent-txt)}
 .carte .pin .oeil{fill:#fff}
 .carte .halo{fill:var(--laiton);opacity:.25;transform-origin:center;transform-box:fill-box}
-.carte .nom{font-size:16px;fill:var(--laiton-fonce)}
+.carte .nom{font-size:16px;fill:var(--accent-txt)}
 .trajets{list-style:none;padding:0;margin:24px 0 0}
-.trajets li{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-bottom:1px solid rgba(241,237,230,.16);padding:12px 6px;cursor:default;transition:background-color .2s var(--ease)}
-.trajets li:hover,.trajets li:focus-within,.trajets li.on{background:rgba(184,149,90,.14)}
+.trajets li{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-bottom:1px solid var(--brume);padding:12px 6px;cursor:default;transition:background-color .2s var(--ease)}
+.trajets li:hover,.trajets li:focus-within,.trajets li.on{background:var(--blanc)}
 .trajets b{font-family:var(--display);font-weight:400;font-size:20px;letter-spacing:.06em;text-transform:uppercase}
-.trajets span{color:var(--laiton-clair);white-space:nowrap}
-.trajets small{display:block;font-size:14px;color:var(--brume)}
+.trajets span{color:var(--accent-txt);white-space:nowrap}
+.trajets small{display:block;font-size:14px}
 .venir .btn{margin-top:26px}
 
 footer.foot{background:var(--encre);color:var(--lin);font-size:15px}
 footer .in{max-width:1280px;margin:0 auto;display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px;padding-block:52px 70px}
 footer .brand{color:var(--lin)}
-footer a{color:var(--laiton-clair)}
+footer a{color:var(--laiton)}
 
 /* apparition au défilement, sobre */
 .rv{opacity:1}
@@ -247,14 +253,17 @@ footer a{color:var(--laiton-clair)}
   .venir .in{grid-template-columns:1fr}
   .moment .in{grid-template-columns:1fr 1fr}
   .moment .case:nth-child(3){border-left:0}
-  .moment .case:nth-child(n+3){border-top:1px solid rgba(241,237,230,.14)}
+  .moment .case:nth-child(n+3){border-top:1px solid rgba(255,255,255,.45)}
 }
 @media (max-width:620px){
   body{font-size:17px}
   .att-grille,.acts,.saisons-grille{grid-template-columns:1fr}
   .head{padding-block:72px 44px}
   .jour .txt{padding:32px 22px}
-  .brand{font-size:21px}
+  .brand{font-size:17px;letter-spacing:.22em}
+  .top .in{gap:10px}
+  .top nav{gap:10px}
+  .top .btn{letter-spacing:.06em}
   .top .btn{padding:9px 14px;font-size:14px}
   .moment .val{font-size:18px}
   .moment .case{padding:16px 14px}
@@ -262,7 +271,7 @@ footer a{color:var(--laiton-clair)}
 </style>
 </head>
 <body>
-<div class="apercu">Aperçu · les zones hachurées attendent les infos de la maison</div>
+<div class="apercu">Aperçu · zones hachurées à compléter</div>
 
 <header class="top gut">
   <div class="in">
@@ -298,11 +307,11 @@ footer a{color:var(--laiton-clair)}
   <section id="maison" class="split rev">
     <figure><img src="img/maison/facade.jpg" alt="Façade de la longère en pierre aux volets bleus" loading="lazy" class="facade"></figure>
     <div class="txt c-blanc gut"><div class="inner rv">
-      <h2>Pierre, ardoise et grand air</h2>
-      <p class="sub">Une longère bretonne à Lennon, entre Aulne et Montagnes Noires</p>
+      <h2>Une maison de 1834</h2>
+      <p class="sub">Dans la même famille depuis sept générations</p>
       <span class="rule"></span>
-      <p>Murs de granit, toit d'ardoise, volets bleus : la maison de Kergoadic a gardé l'allure des longères du centre Bretagne, avec le confort d'une maison de famille.</p>
-      <p>On s'y retrouve en famille ou entre amis, autour du grand îlot de la cuisine, au coin des livres ou dehors, sous le parasol de la terrasse.</p>
+      <p>Murs de pierre, toit d'ardoise, volets bleus : à Kergoadic, au cœur du Finistère, cette authentique maison bretonne a traversé presque deux siècles sans quitter la famille. Elle est classée 4 épis Gîtes de France.</p>
+      <p>Grands espaces de vie, cheminée, deux grands jardins au calme : un lieu pour ralentir et se retrouver, à deux pas de Pleyben.</p>
       <div class="btns"><a class="btn" data-airbnb target="_blank" rel="noopener" href="https://www.airbnb.fr/">Je réserve</a></div>
     </div></div>
   </section>
@@ -313,12 +322,12 @@ footer a{color:var(--laiton-clair)}
       <h2>La cuisine, cœur de la maison</h2>
       <p class="sub">Un îlot pour cuisiner à plusieurs</p>
       <span class="rule"></span>
-      <p>Piano de cuisson, grand îlot en bois et lumière du matin : on y prépare les crêpes du goûter comme les dîners qui s'éternisent.</p>
+      <p>Piano de cuisson, grand îlot en bois et lumière du matin : on y prépare les crêpes du goûter comme les dîners qui s'éternisent, avant de passer au salon près de la cheminée.</p>
       <ul class="facts">
-        <li class="afournir"><b>?</b>personnes</li>
-        <li class="afournir"><b>?</b>chambres</li>
-        <li><b>365</b>jours par an</li>
-        <li><b>40 min</b>de Quimper</li>
+        <li><b>6</b>personnes</li>
+        <li><b>3</b>chambres</li>
+        <li><b>2</b>salles de bain</li>
+        <li><b>4 épis</b>Gîtes de France</li>
       </ul>
     </div></div>
   </section>
@@ -328,7 +337,7 @@ footer a{color:var(--laiton-clair)}
       <span class="kicker">Dormir à Kergoadic</span>
       <h2 id="t-ch">Les chambres</h2>
       <span class="rule"></span>
-      <p>Des chambres simples et chaleureuses, lits faits à l'arrivée, chacune avec sa propre couleur.</p>
+      <p>Trois chambres simples et chaleureuses pour six personnes, chacune avec sa couleur, et deux salles de bain.</p>
     </div>
     <article class="split">
       <figure><img src="img/maison/chambre-tropicale.jpg" alt="Chambre double aux tableaux colorés et dessus-de-lit à carreaux" loading="lazy"></figure>
@@ -337,7 +346,6 @@ footer a{color:var(--laiton-clair)}
         <p class="sub">Tableaux colorés et lumière du jardin</p>
         <span class="rule"></span>
         <p>Un grand lit, deux tables de chevet en bois et des toiles aux couleurs vives qui réveillent la pièce.</p>
-        <ul class="room-meta afournir"><li>Lit ?</li><li>? m²</li><li>Vue jardin</li></ul>
       </div></div>
     </article>
     <article class="split rev">
@@ -347,7 +355,6 @@ footer a{color:var(--laiton-clair)}
         <p class="sub">Calme et douce, sous les cadres</p>
         <span class="rule"></span>
         <p>Linge blanc, plaid vert tilleul et un mur de cadres où l'on croise paysages et vache des Highlands.</p>
-        <ul class="room-meta afournir"><li>Lit ?</li><li>? m²</li></ul>
       </div></div>
     </article>
     <article class="split">
@@ -357,7 +364,6 @@ footer a{color:var(--laiton-clair)}
         <p class="sub">Cocon pour les soirs d'hiver</p>
         <span class="rule"></span>
         <p>Tête de lit capitonnée, plaid de laine et lampes de chevet : la chambre idéale quand le vent souffle dehors.</p>
-        <ul class="room-meta afournir"><li>Lit ?</li><li>? m²</li></ul>
       </div></div>
     </article>
   </section>
@@ -379,31 +385,31 @@ footer a{color:var(--laiton-clair)}
       <article class="att rv">
         <svg class="ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M24 42c-8 0-12-5-12-11 0-7 6-10 8-17 4 4 4 8 4 10 2-2 3-5 3-8 5 4 9 9 9 15 0 6-4 11-12 11z"/></svg>
         <h3>Le feu de bois</h3>
-        <p>Pour les soirées d'automne et d'hiver : où trouver le bois, comment lancer la flambée et la laisser s'éteindre.</p>
-        <details><summary>Pas à pas</summary><ol class="afournir"><li>Cheminée ou poêle ? à préciser</li><li>Bois fourni : à préciser</li><li>Consignes de sécurité</li></ol></details>
+        <p>La maison a sa cheminée, pour les soirées d'automne et d'hiver. Le livret d'accueil explique comment l'utiliser en toute sécurité.</p>
+        <details><summary>Bon à savoir</summary><ol><li>N'utilisez la cheminée et le chauffage qu'en suivant les consignes du livret.</li><li>Le chauffage et l'eau chaude sont déjà réglés à votre arrivée.</li><li>Fermez fenêtres et porte en quittant la maison.</li></ol></details>
       </article>
       <article class="att rv">
         <svg class="ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 14h24l-2 28H14z"/><path d="M8 14h32M19 14V8h10v6M20 22v14M28 22v14"/></svg>
         <h3>Le tri et les poubelles</h3>
-        <p>Où déposer les bacs et quels jours passe la collecte à Lennon. Le composteur est au fond du jardin.</p>
-        <details><summary>Les jours de collecte</summary><ol class="afournir"><li>Ordures ménagères : jour à préciser</li><li>Emballages : jour à préciser</li><li>Verre : point d'apport le plus proche</li></ol></details>
+        <p>La maison suit les consignes de tri locales. Les bacs se trouvent 500 m avant la maison, au carrefour de Kergolvez et de Kergoadic : une minute en voiture.</p>
+        <details><summary>Quel bac pour quoi</summary><ol><li>Bac jaune : plastiques, cartons, briques et emballages recyclables.</li><li>Bac vert : déchets ménagers non recyclables.</li><li>Pas de jour de collecte à retenir : on dépose ses sacs au point de collecte quand on veut.</li></ol></details>
       </article>
       <article class="att rv">
         <svg class="ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 18a26 26 0 0 1 36 0M12 25a17 17 0 0 1 24 0M18 32a8 8 0 0 1 12 0"/><circle cx="24" cy="38" r="2" fill="currentColor"/></svg>
         <h3>Le Wi-Fi</h3>
-        <p>Une connexion dans toute la maison. Le nom du réseau et le code sont dans le livret d'accueil, sur la table de l'entrée.</p>
+        <p>Le Wi-Fi fonctionne dans toute la maison. Le nom du réseau et le code sont dans le livret d'accueil remis à votre arrivée.</p>
       </article>
       <article class="att rv">
         <svg class="ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="16" cy="24" r="7"/><path d="M23 24h19M36 24v6M41 24v4"/></svg>
         <h3>Arrivée et départ</h3>
-        <p>Les heures d'arrivée et de départ, la boîte à clés et le petit tour à faire avant de refermer la porte.</p>
-        <details><summary>Les horaires</summary><ol class="afournir"><li>Arrivée à partir de : à préciser</li><li>Départ avant : à préciser</li><li>Ménage de fin de séjour : à préciser</li></ol></details>
+        <p>Arrivée à partir de 16 h, départ avant 10 h. Hélène vous accueille sur place et deux places de parking vous attendent devant la maison.</p>
+        <details><summary>Avant de partir</summary><ol><li>Lancer le lave-vaisselle et ranger la vaisselle propre.</li><li>Ne pas défaire les lits, rassembler le linge au pied de la machine à laver.</li><li>Vider les poubelles au point de collecte.</li><li>Replacer les clés dans la boîte à clés.</li></ol></details>
       </article>
       <article class="att rv">
         <svg class="ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 20h28l-3 20H13z"/><path d="M17 20c0-6 3-10 7-10s7 4 7 10"/></svg>
         <h3>Les bonnes adresses</h3>
-        <p>Boulanger, marché, producteurs du coin : les adresses que la maison partage avec ses hôtes.</p>
-        <details><summary>Nos adresses</summary><ol class="afournir"><li>Boulangerie : à compléter</li><li>Marché et jour : à compléter</li><li>Producteurs : à compléter</li></ol></details>
+        <p>Les adresses qu'Hélène partage avec ses hôtes, pour le pain du matin comme pour l'apéritif.</p>
+        <details><summary>Nos adresses</summary><ol><li>Gourmandises de l'enclos, boulangerie à Pleyben (4 km).</li><li>Chatillon Chocolatier, à Pleyben (4 km).</li><li>Nectar &amp; Papillon, cave à Pleyben (4 km).</li><li>Les Caves de l'Argoat, à Châteauneuf-du-Faou (8 km), le coup de cœur.</li><li>Boucherie Guiziou, à Plonévez-du-Faou (9 km).</li><li>Pharmacie Houeix, à Pleyben (4 km).</li></ol></details>
       </article>
     </div>
   </section>
@@ -444,8 +450,7 @@ footer a{color:var(--laiton-clair)}
       <span class="kicker">La vie des jardins</span>
       <h2 id="t-ja">Les jardins</h2>
       <span class="rule"></span>
-      <p>Autour de la longère, un grand jardin vit au rythme des saisons : la pelouse où l'on court, les massifs en fleurs, la terrasse ombragée pour les déjeuners qui durent.</p>
-      <p class="afournir" style="margin-top:14px">Surface du terrain, potager, arbres fruitiers, jeux, animaux : à compléter.</p>
+      <p>Autour de la maison, deux grands jardins au calme vivent au rythme des saisons : la pelouse où les enfants courent, les massifs en fleurs, la terrasse ombragée pour les déjeuners qui durent.</p>
       </div>
     </div>
     <div class="jardins-grille">
@@ -471,16 +476,18 @@ footer a{color:var(--laiton-clair)}
   </section>
 
   <section id="questions" class="faq gut" aria-labelledby="t-faq">
-    <div class="head rv" style="padding-bottom:40px">
-      <h2 id="t-faq">Vos questions</h2>
-      <span class="rule"></span>
-    </div>
+    <h2 id="t-faq">Vos questions</h2>
+    <p class="sub">Tout savoir avant de réserver</p>
+    <span class="rule"></span>
     <div class="faq-liste">
-      <details><summary>Où se trouve la maison ?</summary><p>À Lennon, dans le Finistère, au centre de la Bretagne. Quimper est à environ 40 minutes, Brest et Morlaix à environ 50 minutes, Roscoff à une heure et Rennes à deux heures.</p></details>
-      <details><summary>La maison est-elle ouverte toute l'année ?</summary><p>Oui, la maison se loue en toute saison, de la semaine d'été au week-end d'hiver au coin du feu.</p></details>
-      <details><summary>Comment réserver ?</summary><p>Les réservations se font sur notre annonce Airbnb, où le calendrier est à jour. Pour une question avant de réserver, écrivez-nous.</p></details>
-      <details><summary>Combien de personnes peut-on accueillir ?</summary><p class="afournir">Nombre de personnes, de chambres et de lits : à compléter.</p></details>
-      <details><summary>Que faire autour de Lennon ?</summary><p>Randonner dans les Monts d'Arrée et les Montagnes Noires, suivre l'Aulne à vélo, visiter Locronan, Pleyben ou le domaine de Trévarez, et rejoindre les plages de la presqu'île de Crozon.</p></details>
+      <details><summary>Où se trouve la maison ?</summary><p>Au hameau de Kergoadic, à Lennon (Finistère), au centre de la Bretagne. Pleyben est à 4 km, Quimper à environ 40 minutes, Brest à environ 50 minutes, Roscoff à une heure et Rennes à deux heures.</p></details>
+      <details><summary>Combien de personnes peut-on accueillir ?</summary><p>Jusqu'à 6 personnes, dans 3 chambres, avec 2 salles de bain. La maison se loue en entier.</p></details>
+      <details><summary>La maison est-elle ouverte toute l'année ?</summary><p>Oui, elle se loue en toute saison : semaines d'été au jardin ou week-ends d'hiver au coin de la cheminée.</p></details>
+      <details><summary>À quelle heure arrive-t-on et repart-on ?</summary><p>Arrivée à partir de 16 h, départ avant 10 h. Hélène vous accueille sur place ; pour arriver plus tôt ou partir plus tard, il suffit de lui demander.</p></details>
+      <details><summary>Où se garer ?</summary><p>Deux places de stationnement vous attendent au pied de la maison.</p></details>
+      <details><summary>Les animaux sont-ils acceptés ?</summary><p>Non, les animaux ne sont pas acceptés. La maison est aussi non-fumeur.</p></details>
+      <details><summary>Comment réserver ?</summary><p>Les réservations se font sur notre annonce, où le calendrier est à jour. Pour une question avant de réserver, écrivez à Hélène.</p></details>
+      <details><summary>Que faire autour de Lennon ?</summary><p>Randonner dans les Monts d'Arrée et les Montagnes Noires, suivre le canal de Nantes à Brest à vélo, visiter Pleyben, Locronan ou le domaine de Trévarez, et rejoindre les plages de la baie de Douarnenez.</p></details>
     </div>
   </section>
 
@@ -491,7 +498,7 @@ footer a{color:var(--laiton-clair)}
       <p class="sub">Au printemps, l'été, l'automne et l'hiver</p>
       <span class="rule"></span>
       <p>La maison est ouverte toute l'année. Le calendrier et les tarifs sont à jour sur notre annonce.</p>
-      <p class="afournir">Durée minimale, jours d'arrivée : à compléter.</p>
+      <p>Arrivée à partir de 16 h, départ avant 10 h.</p>
       <div class="btns"><a class="btn" data-airbnb target="_blank" rel="noopener" href="https://www.airbnb.fr/">Réserver sur Airbnb</a><a class="btn clair" href="https://www.instagram.com/maison_de_vacances_kergoadic/" target="_blank" rel="noopener">Nous suivre</a></div>
     </div></div>
   </section>
@@ -499,15 +506,14 @@ footer a{color:var(--laiton-clair)}
   <section id="venir" class="venir gut" aria-labelledby="t-ve">
     <div class="in">
       <figure style="margin:0">
-        <svg class="carte" viewBox="50 20 560 330" role="img" aria-labelledby="carte-titre"><title id="carte-titre">La maison de Kergoadic se trouve à Lennon, au centre du Finistère, entre Quimper, Brest, Morlaix et Roscoff</title><rect class="mer" x="50" y="20" width="560" height="330"/><path class="voisins" d="M622 -80L629 -88L648 -89L662 -82L677 -79L700 -77L711 -78L731 -75L757 -64L777 -67L792 -75L810 -91L824 -97L842 -98L842 -101L832 -102L832 -100L809 -104L801 -115L802 -121L813 -144L815 -155L820 -159L841 -168L877 -192L895 -196L910 -197L935 -207L945 -207L951 -209L972 -219L997 -240L1003 -238L1006 -242L1010 -239L1010 -234L1019 -228L1032 -213L1043 -207L1049 -200L1052 -183L1059 -172L1057 -171L1054 -172L1053 -166L1049 -165L1049 -160L1045 -157L1048 -154L1053 -158L1054 -154L1050 -152L1046 -145L1050 -140L1046 -135L1050 -133L1045 -131L1046 -129L1049 -130L1051 -127L1050 -123L1054 -121L1049 -114L1053 -110L1056 -115L1060 -113L1058 -106L1050 -99L1049 -92L1053 -91L1050 -89L1056 -83L1058 -66L1061 -65L1062 -62L1060 -56L1057 -57L1055 -61L1048 -60L1047 -52L1042 -46L1040 -30L1034 -18L1020 -15L1018 -19L1017 -13L1014 -12L1011 -14L1009 -12L1013 -2L1011 3L1012 6L1019 5L1015 8L1018 10L1016 14L1011 14L1009 17L1012 23L1011 29L1002 31L996 37L998 49L990 54L986 52L980 55L978 52L975 52L975 55L959 48L958 57L954 55L952 57L951 54L946 61L938 61L929 66L925 63L922 65L921 70L913 75L916 83L914 88L918 88L919 94L930 99L932 101L930 105L936 107L932 113L935 117L931 118L935 125L938 126L933 131L934 135L927 142L915 148L913 147L910 148L906 153L904 158L908 157L912 160L909 164L916 178L905 185L900 181L893 168L887 167L886 173L884 170L874 170L871 169L871 166L865 162L867 159L864 156L863 158L850 153L847 138L848 130L844 122L840 119L830 116L828 119L817 121L816 124L812 123L814 126L808 127L806 133L801 133L799 137L800 140L793 139L790 136L783 141L783 123L780 122L775 125L768 123L765 110L769 106L759 98L758 100L754 97L751 102L754 104L749 109L750 111L742 108L737 114L737 116L731 110L723 109L719 112L714 111L708 119L701 119L693 125L690 116L686 120L680 119L680 121L683 124L676 127L673 125L673 120L668 123L663 113L654 113L652 110L647 109L644 114L639 115L631 109L629 111L622 108L618 109L609 103L600 104L598 111L591 113L588 119L583 123L576 121L572 115L566 115L560 101L562 98L558 95L559 90L554 84L560 84L563 87L572 85L576 80L584 81L587 83L585 80L580 78L583 70L573 78L572 74L564 70L560 61L554 58L553 40L547 37L552 33L556 15L557 23L558 16L555 12L556 -0L557 2L556 -6L560 -8L564 -5L558 -9L556 -8L553 -0L550 -8L548 -24L550 -30L552 -30L550 -32L548 -49L554 -50L547 -54L546 -47L538 -63L541 -64L537 -65L533 -73L538 -75L532 -73L521 -84L526 -84L524 -86L521 -83L518 -84L512 -114L506 -119L507 -122L511 -124L514 -130L512 -143L509 -148L497 -152L499 -156L497 -162L501 -164L507 -159L512 -162L516 -156L536 -152L539 -148L547 -148L545 -147L547 -145L550 -149L552 -147L558 -147L567 -151L569 -157L571 -156L584 -159L600 -157L599 -153L604 -147L606 -137L602 -138L599 -129L599 -132L595 -131L594 -121L614 -93L616 -88L613 -82L622 -80ZM420 350L426 343L429 348L442 347L445 335L451 336L449 338L453 340L462 335L460 339L465 341L466 333L475 330L474 318L476 315L475 308L477 304L482 304L484 300L487 301L493 294L495 300L511 291L524 293L527 291L531 293L536 290L541 291L544 288L546 279L569 270L568 262L581 264L585 271L603 276L603 269L607 263L606 259L612 255L610 250L613 249L617 233L621 232L621 228L632 229L638 225L635 218L637 210L633 205L625 166L626 160L633 151L630 143L632 139L627 128L630 124L628 115L631 109L639 115L644 114L647 109L652 110L654 113L663 113L668 123L673 120L673 125L676 127L683 124L680 121L680 119L686 120L690 116L693 125L701 119L708 119L714 111L719 112L723 109L731 110L737 116L737 114L742 108L750 111L749 109L754 104L751 102L754 97L758 100L759 98L769 106L765 110L768 123L775 125L780 122L783 123L783 141L790 136L793 139L800 140L799 137L801 133L806 133L808 127L814 126L813 122L816 124L817 121L828 119L830 116L836 117L844 122L848 130L847 133L848 148L851 154L854 153L856 156L863 158L864 156L867 159L865 162L871 166L871 169L884 170L886 173L886 167L891 167L903 184L905 185L911 182L917 188L927 191L928 195L919 195L917 202L913 203L915 205L918 204L918 209L910 210L911 217L917 219L914 228L919 237L913 241L913 251L910 245L905 248L906 263L903 264L899 272L895 274L896 278L893 277L885 281L882 287L878 290L880 296L884 294L883 297L865 306L860 305L858 311L855 312L848 306L845 311L851 320L848 323L839 317L826 313L826 321L823 322L820 329L825 332L824 338L818 349L818 357L814 361L818 365L812 369L813 373L808 376L802 387L804 387L801 395L803 402L799 406L800 411L796 415L793 411L789 416L784 425L787 427L785 431L778 428L775 436L771 439L768 435L764 435L769 429L764 426L760 430L754 427L739 431L737 429L731 430L729 436L722 435L718 439L717 436L721 432L716 432L707 436L709 444L706 444L701 451L693 453L690 450L688 454L685 452L683 454L679 451L679 453L676 453L672 450L669 454L663 453L662 457L655 457L659 458L658 461L661 459L661 462L659 461L658 463L663 463L661 466L663 464L667 469L669 469L665 477L673 486L685 493L682 496L681 503L683 507L685 507L685 511L692 518L688 521L695 527L691 533L695 533L698 536L697 547L700 553L699 558L694 559L693 562L696 564L696 568L699 574L695 579L696 585L694 587L697 588L699 583L710 589L706 595L700 595L699 598L695 600L693 605L686 603L682 608L670 603L670 599L664 599L663 605L657 603L650 606L646 603L651 593L647 595L645 594L644 597L632 598L629 605L626 606L622 603L621 606L615 603L609 605L609 616L595 603L594 604L596 611L599 611L595 611L588 599L570 599L562 585L542 582L542 579L533 574L523 565L518 565L511 539L498 520L495 520L490 511L468 492L466 476L472 474L472 471L479 465L483 458L485 449L492 444L489 437L482 430L473 427L474 425L466 425L452 421L456 416L463 416L464 413L466 404L462 398L464 390L461 388L449 397L445 398L433 388L426 388L427 392L424 393L407 385L408 383L412 383L414 377L411 370L405 366L419 356L420 358L424 358L420 355L422 353L420 350Z"/><path class="terre" d="M338 37L337 37L337 34L339 34L337 32L338 32L341 31L340 32L338 37ZM488 98L489 98L491 102L493 103L494 104L490 107L492 107L492 109L492 113L489 114L490 115L492 113L492 111L494 110L495 107L497 108L496 108L497 104L494 104L495 100L493 100L493 97L491 94L495 96L496 95L495 94L495 92L490 92L490 89L487 90L489 87L487 87L487 84L485 82L486 81L485 79L491 76L492 73L491 71L499 71L496 70L499 69L499 67L500 69L504 70L506 68L508 69L513 65L512 68L514 72L510 75L509 80L512 86L524 90L540 88L554 84L555 87L559 90L558 95L561 95L562 98L560 101L562 104L566 115L572 115L576 121L583 123L587 120L589 115L590 116L591 113L595 113L598 111L599 105L602 103L607 104L609 103L611 106L614 106L617 108L622 108L624 110L629 111L628 115L629 116L628 117L630 120L630 124L627 128L628 132L632 139L630 143L632 143L631 147L633 151L626 160L625 166L628 176L627 178L629 180L628 186L631 192L633 205L637 210L635 218L638 225L637 227L632 229L621 228L621 232L617 233L613 249L610 250L612 255L606 259L608 260L607 263L603 269L604 271L603 276L585 271L586 270L583 268L583 266L581 264L579 265L576 263L568 262L569 270L564 270L560 274L552 275L550 278L546 279L544 288L541 291L536 290L531 293L527 291L524 293L516 292L515 291L514 292L511 291L508 294L499 296L496 300L494 299L493 294L487 301L484 300L482 304L477 304L475 308L477 313L474 318L475 330L466 333L466 339L465 341L460 339L462 335L457 336L453 340L449 338L451 336L447 336L445 335L442 347L436 348L434 346L429 348L427 347L426 343L421 347L420 350L419 349L417 351L414 348L416 345L414 340L417 339L419 342L422 339L426 339L423 339L419 335L414 335L413 333L409 333L409 332L406 335L400 334L394 337L395 335L397 336L398 332L403 333L401 331L404 331L402 330L405 326L404 325L402 327L403 325L401 324L402 328L400 328L400 330L398 331L396 326L397 323L396 324L396 327L395 327L397 330L395 331L391 330L390 327L388 328L389 331L391 330L391 332L396 332L395 334L395 333L393 334L389 334L387 339L388 340L380 337L372 339L370 342L367 341L361 338L361 334L362 334L360 334L356 330L353 330L355 328L352 329L351 327L353 327L352 325L354 324L355 326L357 324L357 326L359 325L358 327L360 327L360 329L361 330L362 329L361 328L363 328L365 327L365 330L365 325L368 325L369 330L369 327L371 326L372 328L372 327L372 329L374 329L374 328L374 330L379 329L380 327L379 326L382 320L381 318L382 318L382 321L383 318L385 319L386 318L385 314L386 314L385 310L386 308L384 308L386 307L384 307L382 305L383 308L382 308L384 310L382 310L381 311L384 311L385 313L384 314L383 312L381 312L382 315L384 315L381 318L381 315L378 314L379 316L372 311L373 310L379 313L378 309L376 311L376 307L375 307L374 309L372 308L372 309L370 305L371 311L367 311L364 313L364 311L359 311L359 312L360 313L359 314L360 315L359 316L355 315L355 321L355 319L352 319L353 317L351 320L350 319L351 315L350 317L349 314L348 319L346 313L346 311L348 310L345 309L345 307L344 307L344 305L342 302L346 313L343 314L346 316L343 318L347 320L350 325L346 325L345 324L344 326L342 325L342 324L343 325L343 322L340 320L340 318L340 323L340 322L338 323L335 317L336 323L332 318L332 320L331 321L331 322L329 322L324 324L323 321L325 321L325 320L320 316L319 321L321 321L319 328L319 333L321 339L327 345L323 344L321 343L319 344L317 342L315 332L317 331L319 328L318 320L315 314L309 310L307 306L308 304L307 300L311 296L314 298L315 295L315 296L319 293L316 293L315 294L313 294L316 292L316 289L317 290L317 292L319 292L319 290L321 288L320 287L323 289L322 287L316 289L317 286L318 287L318 285L317 286L316 285L319 282L317 283L316 282L315 286L313 286L313 284L311 284L311 283L309 283L310 283L310 286L312 285L313 287L312 289L314 292L312 293L313 292L310 292L309 294L310 295L309 296L307 295L307 293L306 294L308 296L307 296L309 297L306 301L307 305L294 295L287 294L285 296L286 293L287 294L290 293L296 296L297 295L295 292L291 292L292 291L290 292L287 291L286 292L284 291L286 291L287 289L286 288L287 287L286 285L289 286L288 285L290 285L293 282L294 277L296 278L296 275L295 274L295 272L297 272L294 274L296 277L294 276L291 280L290 278L290 282L287 284L282 271L280 269L280 264L280 268L279 268L282 272L281 274L283 275L284 279L286 281L286 283L285 283L286 284L285 286L283 286L284 289L280 293L274 292L271 294L264 287L259 278L259 273L261 270L258 267L257 264L260 259L257 258L257 256L259 261L258 262L257 266L260 271L259 272L258 279L248 278L248 276L246 277L242 276L242 273L241 275L236 276L230 270L232 268L233 269L234 266L238 265L241 266L242 264L241 266L237 265L235 266L234 263L233 267L228 270L226 260L226 261L225 262L227 265L226 267L227 268L227 271L218 273L213 271L210 273L210 270L203 262L206 257L204 259L202 259L200 258L202 258L203 256L201 254L199 255L198 252L196 250L196 248L195 249L192 249L192 246L191 249L189 249L191 250L190 252L192 258L182 260L180 258L175 256L181 259L177 256L176 253L175 254L176 256L173 256L171 253L172 252L169 250L170 249L167 248L166 246L167 242L171 241L172 238L177 240L174 239L176 236L174 238L172 238L174 234L172 231L171 229L171 231L173 232L171 233L171 235L170 236L171 236L172 240L167 242L166 246L166 249L163 249L162 246L162 249L166 249L166 250L167 249L169 250L171 257L167 257L163 262L163 259L161 253L159 253L158 257L156 255L160 259L161 262L164 263L163 267L161 270L159 271L157 270L156 268L157 271L155 272L146 272L147 270L145 272L142 270L133 271L131 266L135 264L135 262L136 261L134 250L130 242L120 230L107 223L108 218L115 217L107 217L108 222L103 225L99 224L98 222L94 221L93 219L90 220L83 220L77 217L82 215L81 211L87 212L88 209L95 210L97 208L99 209L101 207L105 208L107 205L115 206L118 203L123 203L126 201L129 202L132 201L137 203L138 206L138 203L139 203L142 205L145 202L145 197L148 195L147 191L144 190L144 186L141 179L133 179L131 176L124 174L122 175L123 174L118 171L115 172L113 173L114 176L111 178L110 182L107 185L107 187L104 187L105 178L104 174L102 173L106 171L106 169L104 167L101 169L96 166L94 168L96 164L93 162L96 162L98 161L100 163L102 162L102 157L101 153L105 149L108 148L106 156L104 157L108 161L113 155L110 159L113 162L119 159L125 159L127 163L130 163L142 158L147 159L148 161L146 160L145 164L150 166L148 167L150 167L152 169L155 167L157 171L156 170L164 170L168 172L171 170L171 176L172 170L174 168L168 171L165 170L157 169L156 167L152 168L151 166L146 163L153 160L154 161L160 159L152 158L152 156L154 155L151 156L151 158L150 156L146 155L151 152L144 155L142 154L138 155L140 153L140 152L143 151L140 150L145 148L146 148L144 146L148 145L143 145L143 148L139 149L140 144L136 148L135 148L136 145L133 148L131 152L126 152L128 148L119 152L122 148L121 147L122 144L127 140L142 131L148 125L141 131L136 134L134 133L128 138L123 136L122 139L120 139L120 138L117 140L115 139L108 145L105 144L97 149L94 149L86 145L83 146L83 149L81 151L72 151L72 147L71 145L75 144L74 144L76 143L70 144L70 143L72 143L74 140L71 138L72 134L70 134L68 132L73 120L74 121L75 119L80 118L73 119L71 113L73 111L71 108L73 109L72 108L74 108L73 106L74 105L76 106L75 103L78 100L80 99L82 101L82 97L85 96L86 98L87 96L91 96L94 95L98 97L99 100L100 99L104 99L112 102L109 100L100 99L99 96L96 95L97 94L97 91L98 88L100 90L99 92L106 91L109 92L110 94L113 93L116 96L113 92L110 93L104 89L105 88L103 88L103 84L107 85L106 82L108 84L111 82L113 85L118 84L122 81L123 82L123 81L128 82L123 79L122 78L128 78L136 73L139 73L139 75L141 74L144 76L140 80L142 80L141 82L144 83L143 81L147 79L154 78L153 79L159 78L155 77L159 72L169 68L174 69L174 70L176 69L180 74L178 71L181 70L180 70L180 67L182 67L183 65L186 65L187 62L188 65L190 62L192 63L193 61L193 63L192 68L193 69L193 73L196 74L195 87L196 86L198 90L196 85L196 79L199 77L200 73L205 74L203 77L204 81L210 84L210 88L208 89L211 89L209 87L211 84L216 84L212 84L209 74L210 74L211 77L210 70L214 65L215 67L215 64L219 65L220 67L223 66L228 66L231 67L233 70L236 71L242 69L240 72L243 74L240 77L243 74L243 72L245 71L247 74L253 73L253 72L251 70L251 63L254 61L255 61L256 57L254 54L251 55L252 53L251 50L253 46L255 47L258 45L258 42L256 42L257 40L261 41L260 38L263 36L262 37L263 40L263 38L266 39L265 38L266 37L269 41L274 40L272 45L279 45L280 44L280 42L286 40L290 37L295 38L297 35L299 37L300 34L305 29L308 34L306 37L308 37L308 42L303 48L304 47L306 49L305 46L309 41L311 35L313 36L314 33L317 33L319 31L325 29L328 27L324 30L326 30L327 32L325 31L326 34L324 38L328 38L326 39L324 44L324 49L320 51L320 54L324 52L323 49L325 49L326 44L328 40L331 40L331 42L337 41L336 43L338 44L338 45L332 48L337 49L334 50L336 53L344 54L346 51L346 53L350 55L348 57L349 59L347 62L347 63L349 63L351 66L355 68L356 73L360 73L363 78L365 78L367 88L365 91L372 94L374 98L382 100L380 102L381 106L382 105L381 107L387 115L388 111L387 105L389 105L391 107L394 107L394 104L402 97L406 92L406 90L409 91L412 90L418 85L419 82L416 82L416 80L423 78L426 80L427 83L428 82L427 81L430 81L431 78L435 78L439 74L442 70L442 74L446 76L442 83L439 86L441 86L442 88L448 81L452 80L451 83L453 85L452 87L455 88L456 91L457 92L457 96L461 92L460 88L462 89L461 94L463 96L466 93L464 91L467 86L471 89L467 82L471 82L473 80L473 82L475 83L478 81L481 81L482 82L481 84L485 85L484 88L486 89L486 91L488 93L490 94L490 95L487 97L488 98ZM189 59L186 58L185 59L182 58L183 57L187 56L190 57L189 59ZM22 127L20 126L24 124L23 123L17 124L17 124L21 120L22 119L25 119L28 117L30 118L29 120L32 122L28 124L26 124L22 127ZM275 311L273 309L269 311L262 306L262 304L263 304L274 306L276 308L275 311ZM356 373L359 372L359 375L357 376L355 375L355 373L356 373ZM303 378L299 371L299 367L302 367L301 366L302 363L303 365L306 365L306 367L309 367L313 369L315 369L318 377L320 377L324 380L328 379L330 381L325 388L321 385L318 386L314 383L310 385L308 383L306 385L301 380L303 378ZM347 367L345 364L340 362L340 360L341 361L346 363L348 362L346 364L347 367ZM360 325L361 315L362 316L363 314L364 317L365 318L362 318L361 322L362 323L360 323L360 325ZM367 320L367 319L368 319L367 318L370 314L371 317L367 320Z"/><path class="route" data-v="Quimper" d="M203.5 181.1Q182.8 200.0 172.9 226.3"/><path class="route" data-v="Morlaix" d="M203.5 181.1Q219.3 139.5 214.5 95.2"/><path class="route" data-v="Roscoff" d="M203.5 181.1Q211.3 119.8 190.5 61.7"/><path class="route" data-v="Brest" d="M203.5 181.1Q164.5 148.7 115.0 137.5"/><path class="route" data-v="Rennes" d="M203.5 181.1Q368.6 230.2 537.9 199.0"/><circle class="ville" cx="172.9" cy="226.3" r="4.5"/><text x="162.9" y="246.3" text-anchor="end">Quimper</text><circle class="ville" cx="214.5" cy="95.2" r="4.5"/><text x="224.5" y="99.2" text-anchor="start">Morlaix</text><circle class="ville" cx="190.5" cy="61.7" r="4.5"/><text x="180.5" y="61.7" text-anchor="end">Roscoff</text><circle class="ville" cx="115.0" cy="137.5" r="4.5"/><text x="115.0" y="125.5" text-anchor="middle">Brest</text><circle class="ville" cx="537.9" cy="199.0" r="4.5"/><text x="537.9" y="223.0" text-anchor="middle">Rennes</text><g class="pin" transform="translate(203.5 181.1)"><circle r="16" class="halo"/><path d="M0 0c-6-8-11-13-11-19a11 11 0 0 1 22 0c0 6-5 11-11 19z" transform="translate(0 -2)"/><circle cy="-21" r="4" class="oeil"/></g><text class="nom" x="219.5" y="167.1" text-anchor="start">Kergoadic</text><text x="219.5" y="185.1" text-anchor="start" style="font-size:12px">Lennon</text></svg>
+        <svg class="carte" viewBox="50 20 560 330" role="img" aria-labelledby="carte-titre"><title id="carte-titre">La maison de Kergoadic se trouve à Lennon, au centre du Finistère, entre Quimper, Brest et Roscoff</title><rect class="mer" x="50" y="20" width="560" height="330"/><path class="voisins" d="M622 -80L629 -88L648 -89L662 -82L677 -79L700 -77L711 -78L731 -75L757 -64L777 -67L792 -75L810 -91L824 -97L842 -98L842 -101L832 -102L832 -100L809 -104L801 -115L802 -121L813 -144L815 -155L820 -159L841 -168L877 -192L895 -196L910 -197L935 -207L945 -207L951 -209L972 -219L997 -240L1003 -238L1006 -242L1010 -239L1010 -234L1019 -228L1032 -213L1043 -207L1049 -200L1052 -183L1059 -172L1057 -171L1054 -172L1053 -166L1049 -165L1049 -160L1045 -157L1048 -154L1053 -158L1054 -154L1050 -152L1046 -145L1050 -140L1046 -135L1050 -133L1045 -131L1046 -129L1049 -130L1051 -127L1050 -123L1054 -121L1049 -114L1053 -110L1056 -115L1060 -113L1058 -106L1050 -99L1049 -92L1053 -91L1050 -89L1056 -83L1058 -66L1061 -65L1062 -62L1060 -56L1057 -57L1055 -61L1048 -60L1047 -52L1042 -46L1040 -30L1034 -18L1020 -15L1018 -19L1017 -13L1014 -12L1011 -14L1009 -12L1013 -2L1011 3L1012 6L1019 5L1015 8L1018 10L1016 14L1011 14L1009 17L1012 23L1011 29L1002 31L996 37L998 49L990 54L986 52L980 55L978 52L975 52L975 55L959 48L958 57L954 55L952 57L951 54L946 61L938 61L929 66L925 63L922 65L921 70L913 75L916 83L914 88L918 88L919 94L930 99L932 101L930 105L936 107L932 113L935 117L931 118L935 125L938 126L933 131L934 135L927 142L915 148L913 147L910 148L906 153L904 158L908 157L912 160L909 164L916 178L905 185L900 181L893 168L887 167L886 173L884 170L874 170L871 169L871 166L865 162L867 159L864 156L863 158L850 153L847 138L848 130L844 122L840 119L830 116L828 119L817 121L816 124L812 123L814 126L808 127L806 133L801 133L799 137L800 140L793 139L790 136L783 141L783 123L780 122L775 125L768 123L765 110L769 106L759 98L758 100L754 97L751 102L754 104L749 109L750 111L742 108L737 114L737 116L731 110L723 109L719 112L714 111L708 119L701 119L693 125L690 116L686 120L680 119L680 121L683 124L676 127L673 125L673 120L668 123L663 113L654 113L652 110L647 109L644 114L639 115L631 109L629 111L622 108L618 109L609 103L600 104L598 111L591 113L588 119L583 123L576 121L572 115L566 115L560 101L562 98L558 95L559 90L554 84L560 84L563 87L572 85L576 80L584 81L587 83L585 80L580 78L583 70L573 78L572 74L564 70L560 61L554 58L553 40L547 37L552 33L556 15L557 23L558 16L555 12L556 -0L557 2L556 -6L560 -8L564 -5L558 -9L556 -8L553 -0L550 -8L548 -24L550 -30L552 -30L550 -32L548 -49L554 -50L547 -54L546 -47L538 -63L541 -64L537 -65L533 -73L538 -75L532 -73L521 -84L526 -84L524 -86L521 -83L518 -84L512 -114L506 -119L507 -122L511 -124L514 -130L512 -143L509 -148L497 -152L499 -156L497 -162L501 -164L507 -159L512 -162L516 -156L536 -152L539 -148L547 -148L545 -147L547 -145L550 -149L552 -147L558 -147L567 -151L569 -157L571 -156L584 -159L600 -157L599 -153L604 -147L606 -137L602 -138L599 -129L599 -132L595 -131L594 -121L614 -93L616 -88L613 -82L622 -80ZM420 350L426 343L429 348L442 347L445 335L451 336L449 338L453 340L462 335L460 339L465 341L466 333L475 330L474 318L476 315L475 308L477 304L482 304L484 300L487 301L493 294L495 300L511 291L524 293L527 291L531 293L536 290L541 291L544 288L546 279L569 270L568 262L581 264L585 271L603 276L603 269L607 263L606 259L612 255L610 250L613 249L617 233L621 232L621 228L632 229L638 225L635 218L637 210L633 205L625 166L626 160L633 151L630 143L632 139L627 128L630 124L628 115L631 109L639 115L644 114L647 109L652 110L654 113L663 113L668 123L673 120L673 125L676 127L683 124L680 121L680 119L686 120L690 116L693 125L701 119L708 119L714 111L719 112L723 109L731 110L737 116L737 114L742 108L750 111L749 109L754 104L751 102L754 97L758 100L759 98L769 106L765 110L768 123L775 125L780 122L783 123L783 141L790 136L793 139L800 140L799 137L801 133L806 133L808 127L814 126L813 122L816 124L817 121L828 119L830 116L836 117L844 122L848 130L847 133L848 148L851 154L854 153L856 156L863 158L864 156L867 159L865 162L871 166L871 169L884 170L886 173L886 167L891 167L903 184L905 185L911 182L917 188L927 191L928 195L919 195L917 202L913 203L915 205L918 204L918 209L910 210L911 217L917 219L914 228L919 237L913 241L913 251L910 245L905 248L906 263L903 264L899 272L895 274L896 278L893 277L885 281L882 287L878 290L880 296L884 294L883 297L865 306L860 305L858 311L855 312L848 306L845 311L851 320L848 323L839 317L826 313L826 321L823 322L820 329L825 332L824 338L818 349L818 357L814 361L818 365L812 369L813 373L808 376L802 387L804 387L801 395L803 402L799 406L800 411L796 415L793 411L789 416L784 425L787 427L785 431L778 428L775 436L771 439L768 435L764 435L769 429L764 426L760 430L754 427L739 431L737 429L731 430L729 436L722 435L718 439L717 436L721 432L716 432L707 436L709 444L706 444L701 451L693 453L690 450L688 454L685 452L683 454L679 451L679 453L676 453L672 450L669 454L663 453L662 457L655 457L659 458L658 461L661 459L661 462L659 461L658 463L663 463L661 466L663 464L667 469L669 469L665 477L673 486L685 493L682 496L681 503L683 507L685 507L685 511L692 518L688 521L695 527L691 533L695 533L698 536L697 547L700 553L699 558L694 559L693 562L696 564L696 568L699 574L695 579L696 585L694 587L697 588L699 583L710 589L706 595L700 595L699 598L695 600L693 605L686 603L682 608L670 603L670 599L664 599L663 605L657 603L650 606L646 603L651 593L647 595L645 594L644 597L632 598L629 605L626 606L622 603L621 606L615 603L609 605L609 616L595 603L594 604L596 611L599 611L595 611L588 599L570 599L562 585L542 582L542 579L533 574L523 565L518 565L511 539L498 520L495 520L490 511L468 492L466 476L472 474L472 471L479 465L483 458L485 449L492 444L489 437L482 430L473 427L474 425L466 425L452 421L456 416L463 416L464 413L466 404L462 398L464 390L461 388L449 397L445 398L433 388L426 388L427 392L424 393L407 385L408 383L412 383L414 377L411 370L405 366L419 356L420 358L424 358L420 355L422 353L420 350Z"/><path class="terre" d="M338 37L337 37L337 34L339 34L337 32L338 32L341 31L340 32L338 37ZM488 98L489 98L491 102L493 103L494 104L490 107L492 107L492 109L492 113L489 114L490 115L492 113L492 111L494 110L495 107L497 108L496 108L497 104L494 104L495 100L493 100L493 97L491 94L495 96L496 95L495 94L495 92L490 92L490 89L487 90L489 87L487 87L487 84L485 82L486 81L485 79L491 76L492 73L491 71L499 71L496 70L499 69L499 67L500 69L504 70L506 68L508 69L513 65L512 68L514 72L510 75L509 80L512 86L524 90L540 88L554 84L555 87L559 90L558 95L561 95L562 98L560 101L562 104L566 115L572 115L576 121L583 123L587 120L589 115L590 116L591 113L595 113L598 111L599 105L602 103L607 104L609 103L611 106L614 106L617 108L622 108L624 110L629 111L628 115L629 116L628 117L630 120L630 124L627 128L628 132L632 139L630 143L632 143L631 147L633 151L626 160L625 166L628 176L627 178L629 180L628 186L631 192L633 205L637 210L635 218L638 225L637 227L632 229L621 228L621 232L617 233L613 249L610 250L612 255L606 259L608 260L607 263L603 269L604 271L603 276L585 271L586 270L583 268L583 266L581 264L579 265L576 263L568 262L569 270L564 270L560 274L552 275L550 278L546 279L544 288L541 291L536 290L531 293L527 291L524 293L516 292L515 291L514 292L511 291L508 294L499 296L496 300L494 299L493 294L487 301L484 300L482 304L477 304L475 308L477 313L474 318L475 330L466 333L466 339L465 341L460 339L462 335L457 336L453 340L449 338L451 336L447 336L445 335L442 347L436 348L434 346L429 348L427 347L426 343L421 347L420 350L419 349L417 351L414 348L416 345L414 340L417 339L419 342L422 339L426 339L423 339L419 335L414 335L413 333L409 333L409 332L406 335L400 334L394 337L395 335L397 336L398 332L403 333L401 331L404 331L402 330L405 326L404 325L402 327L403 325L401 324L402 328L400 328L400 330L398 331L396 326L397 323L396 324L396 327L395 327L397 330L395 331L391 330L390 327L388 328L389 331L391 330L391 332L396 332L395 334L395 333L393 334L389 334L387 339L388 340L380 337L372 339L370 342L367 341L361 338L361 334L362 334L360 334L356 330L353 330L355 328L352 329L351 327L353 327L352 325L354 324L355 326L357 324L357 326L359 325L358 327L360 327L360 329L361 330L362 329L361 328L363 328L365 327L365 330L365 325L368 325L369 330L369 327L371 326L372 328L372 327L372 329L374 329L374 328L374 330L379 329L380 327L379 326L382 320L381 318L382 318L382 321L383 318L385 319L386 318L385 314L386 314L385 310L386 308L384 308L386 307L384 307L382 305L383 308L382 308L384 310L382 310L381 311L384 311L385 313L384 314L383 312L381 312L382 315L384 315L381 318L381 315L378 314L379 316L372 311L373 310L379 313L378 309L376 311L376 307L375 307L374 309L372 308L372 309L370 305L371 311L367 311L364 313L364 311L359 311L359 312L360 313L359 314L360 315L359 316L355 315L355 321L355 319L352 319L353 317L351 320L350 319L351 315L350 317L349 314L348 319L346 313L346 311L348 310L345 309L345 307L344 307L344 305L342 302L346 313L343 314L346 316L343 318L347 320L350 325L346 325L345 324L344 326L342 325L342 324L343 325L343 322L340 320L340 318L340 323L340 322L338 323L335 317L336 323L332 318L332 320L331 321L331 322L329 322L324 324L323 321L325 321L325 320L320 316L319 321L321 321L319 328L319 333L321 339L327 345L323 344L321 343L319 344L317 342L315 332L317 331L319 328L318 320L315 314L309 310L307 306L308 304L307 300L311 296L314 298L315 295L315 296L319 293L316 293L315 294L313 294L316 292L316 289L317 290L317 292L319 292L319 290L321 288L320 287L323 289L322 287L316 289L317 286L318 287L318 285L317 286L316 285L319 282L317 283L316 282L315 286L313 286L313 284L311 284L311 283L309 283L310 283L310 286L312 285L313 287L312 289L314 292L312 293L313 292L310 292L309 294L310 295L309 296L307 295L307 293L306 294L308 296L307 296L309 297L306 301L307 305L294 295L287 294L285 296L286 293L287 294L290 293L296 296L297 295L295 292L291 292L292 291L290 292L287 291L286 292L284 291L286 291L287 289L286 288L287 287L286 285L289 286L288 285L290 285L293 282L294 277L296 278L296 275L295 274L295 272L297 272L294 274L296 277L294 276L291 280L290 278L290 282L287 284L282 271L280 269L280 264L280 268L279 268L282 272L281 274L283 275L284 279L286 281L286 283L285 283L286 284L285 286L283 286L284 289L280 293L274 292L271 294L264 287L259 278L259 273L261 270L258 267L257 264L260 259L257 258L257 256L259 261L258 262L257 266L260 271L259 272L258 279L248 278L248 276L246 277L242 276L242 273L241 275L236 276L230 270L232 268L233 269L234 266L238 265L241 266L242 264L241 266L237 265L235 266L234 263L233 267L228 270L226 260L226 261L225 262L227 265L226 267L227 268L227 271L218 273L213 271L210 273L210 270L203 262L206 257L204 259L202 259L200 258L202 258L203 256L201 254L199 255L198 252L196 250L196 248L195 249L192 249L192 246L191 249L189 249L191 250L190 252L192 258L182 260L180 258L175 256L181 259L177 256L176 253L175 254L176 256L173 256L171 253L172 252L169 250L170 249L167 248L166 246L167 242L171 241L172 238L177 240L174 239L176 236L174 238L172 238L174 234L172 231L171 229L171 231L173 232L171 233L171 235L170 236L171 236L172 240L167 242L166 246L166 249L163 249L162 246L162 249L166 249L166 250L167 249L169 250L171 257L167 257L163 262L163 259L161 253L159 253L158 257L156 255L160 259L161 262L164 263L163 267L161 270L159 271L157 270L156 268L157 271L155 272L146 272L147 270L145 272L142 270L133 271L131 266L135 264L135 262L136 261L134 250L130 242L120 230L107 223L108 218L115 217L107 217L108 222L103 225L99 224L98 222L94 221L93 219L90 220L83 220L77 217L82 215L81 211L87 212L88 209L95 210L97 208L99 209L101 207L105 208L107 205L115 206L118 203L123 203L126 201L129 202L132 201L137 203L138 206L138 203L139 203L142 205L145 202L145 197L148 195L147 191L144 190L144 186L141 179L133 179L131 176L124 174L122 175L123 174L118 171L115 172L113 173L114 176L111 178L110 182L107 185L107 187L104 187L105 178L104 174L102 173L106 171L106 169L104 167L101 169L96 166L94 168L96 164L93 162L96 162L98 161L100 163L102 162L102 157L101 153L105 149L108 148L106 156L104 157L108 161L113 155L110 159L113 162L119 159L125 159L127 163L130 163L142 158L147 159L148 161L146 160L145 164L150 166L148 167L150 167L152 169L155 167L157 171L156 170L164 170L168 172L171 170L171 176L172 170L174 168L168 171L165 170L157 169L156 167L152 168L151 166L146 163L153 160L154 161L160 159L152 158L152 156L154 155L151 156L151 158L150 156L146 155L151 152L144 155L142 154L138 155L140 153L140 152L143 151L140 150L145 148L146 148L144 146L148 145L143 145L143 148L139 149L140 144L136 148L135 148L136 145L133 148L131 152L126 152L128 148L119 152L122 148L121 147L122 144L127 140L142 131L148 125L141 131L136 134L134 133L128 138L123 136L122 139L120 139L120 138L117 140L115 139L108 145L105 144L97 149L94 149L86 145L83 146L83 149L81 151L72 151L72 147L71 145L75 144L74 144L76 143L70 144L70 143L72 143L74 140L71 138L72 134L70 134L68 132L73 120L74 121L75 119L80 118L73 119L71 113L73 111L71 108L73 109L72 108L74 108L73 106L74 105L76 106L75 103L78 100L80 99L82 101L82 97L85 96L86 98L87 96L91 96L94 95L98 97L99 100L100 99L104 99L112 102L109 100L100 99L99 96L96 95L97 94L97 91L98 88L100 90L99 92L106 91L109 92L110 94L113 93L116 96L113 92L110 93L104 89L105 88L103 88L103 84L107 85L106 82L108 84L111 82L113 85L118 84L122 81L123 82L123 81L128 82L123 79L122 78L128 78L136 73L139 73L139 75L141 74L144 76L140 80L142 80L141 82L144 83L143 81L147 79L154 78L153 79L159 78L155 77L159 72L169 68L174 69L174 70L176 69L180 74L178 71L181 70L180 70L180 67L182 67L183 65L186 65L187 62L188 65L190 62L192 63L193 61L193 63L192 68L193 69L193 73L196 74L195 87L196 86L198 90L196 85L196 79L199 77L200 73L205 74L203 77L204 81L210 84L210 88L208 89L211 89L209 87L211 84L216 84L212 84L209 74L210 74L211 77L210 70L214 65L215 67L215 64L219 65L220 67L223 66L228 66L231 67L233 70L236 71L242 69L240 72L243 74L240 77L243 74L243 72L245 71L247 74L253 73L253 72L251 70L251 63L254 61L255 61L256 57L254 54L251 55L252 53L251 50L253 46L255 47L258 45L258 42L256 42L257 40L261 41L260 38L263 36L262 37L263 40L263 38L266 39L265 38L266 37L269 41L274 40L272 45L279 45L280 44L280 42L286 40L290 37L295 38L297 35L299 37L300 34L305 29L308 34L306 37L308 37L308 42L303 48L304 47L306 49L305 46L309 41L311 35L313 36L314 33L317 33L319 31L325 29L328 27L324 30L326 30L327 32L325 31L326 34L324 38L328 38L326 39L324 44L324 49L320 51L320 54L324 52L323 49L325 49L326 44L328 40L331 40L331 42L337 41L336 43L338 44L338 45L332 48L337 49L334 50L336 53L344 54L346 51L346 53L350 55L348 57L349 59L347 62L347 63L349 63L351 66L355 68L356 73L360 73L363 78L365 78L367 88L365 91L372 94L374 98L382 100L380 102L381 106L382 105L381 107L387 115L388 111L387 105L389 105L391 107L394 107L394 104L402 97L406 92L406 90L409 91L412 90L418 85L419 82L416 82L416 80L423 78L426 80L427 83L428 82L427 81L430 81L431 78L435 78L439 74L442 70L442 74L446 76L442 83L439 86L441 86L442 88L448 81L452 80L451 83L453 85L452 87L455 88L456 91L457 92L457 96L461 92L460 88L462 89L461 94L463 96L466 93L464 91L467 86L471 89L467 82L471 82L473 80L473 82L475 83L478 81L481 81L482 82L481 84L485 85L484 88L486 89L486 91L488 93L490 94L490 95L487 97L488 98ZM189 59L186 58L185 59L182 58L183 57L187 56L190 57L189 59ZM22 127L20 126L24 124L23 123L17 124L17 124L21 120L22 119L25 119L28 117L30 118L29 120L32 122L28 124L26 124L22 127ZM275 311L273 309L269 311L262 306L262 304L263 304L274 306L276 308L275 311ZM356 373L359 372L359 375L357 376L355 375L355 373L356 373ZM303 378L299 371L299 367L302 367L301 366L302 363L303 365L306 365L306 367L309 367L313 369L315 369L318 377L320 377L324 380L328 379L330 381L325 388L321 385L318 386L314 383L310 385L308 383L306 385L301 380L303 378ZM347 367L345 364L340 362L340 360L341 361L346 363L348 362L346 364L347 367ZM360 325L361 315L362 316L363 314L364 317L365 318L362 318L361 322L362 323L360 323L360 325ZM367 320L367 319L368 319L367 318L370 314L371 317L367 320Z"/><path class="route" data-v="Quimper" d="M203.5 181.1Q182.8 200.0 172.9 226.3"/><path class="route" data-v="Roscoff" d="M203.5 181.1Q211.3 119.8 190.5 61.7"/><path class="route" data-v="Brest" d="M203.5 181.1Q164.5 148.7 115.0 137.5"/><path class="route" data-v="Rennes" d="M203.5 181.1Q368.6 230.2 537.9 199.0"/><circle class="ville" cx="172.9" cy="226.3" r="4.5"/><text x="162.9" y="246.3" text-anchor="end">Quimper</text><circle class="ville" cx="190.5" cy="61.7" r="4.5"/><text x="200.5" y="65.7" text-anchor="start">Roscoff</text><circle class="ville" cx="115.0" cy="137.5" r="4.5"/><text x="115.0" y="125.5" text-anchor="middle">Brest</text><circle class="ville" cx="537.9" cy="199.0" r="4.5"/><text x="537.9" y="223.0" text-anchor="middle">Rennes</text><g class="pin" transform="translate(203.5 181.1)"><circle r="16" class="halo"/><path d="M0 0c-6-8-11-13-11-19a11 11 0 0 1 22 0c0 6-5 11-11 19z" transform="translate(0 -2)"/><circle cy="-21" r="4" class="oeil"/></g><text class="nom" x="219.5" y="167.1" text-anchor="start">Kergoadic</text><text x="219.5" y="185.1" text-anchor="start" style="font-size:12px">Lennon</text></svg>
       </figure>
       <div class="rv">
         <h2 id="t-ve">Venir à Kergoadic</h2>
         <span class="rule"></span>
-        <p>Lennon, au cœur du Finistère : à mi-chemin des deux côtes, à une heure de toutes les villes.</p>
+        <p>Lennon, au cœur du Finistère : à mi-chemin des deux côtes, à moins d'une heure de Quimper, Brest et Roscoff.</p>
         <ul class="trajets" id="trajets">
           <li data-v="Quimper" tabindex="0"><div><b>Quimper</b><small>Gare TGV</small></div><span>40 min · 40 km</span></li>
-          <li data-v="Morlaix" tabindex="0"><div><b>Morlaix</b><small>Gare TGV</small></div><span>50 min · 50 km</span></li>
           <li data-v="Roscoff" tabindex="0"><div><b>Roscoff</b><small>Port, ferries vers l'Angleterre et l'Irlande</small></div><span>1 h · 70 km</span></li>
           <li data-v="Brest" tabindex="0"><div><b>Brest</b><small>Aéroport et gare TGV</small></div><span>50 min · 60 km</span></li>
           <li data-v="Rennes" tabindex="0"><div><b>Rennes</b><small>Aéroport et gare TGV</small></div><span>2 h · 190 km</span></li>
@@ -556,20 +562,25 @@ document.documentElement.classList.add('js');
 
   // Activités à proximité (distances depuis Lennon, approximatives)
   var A=[
-    {t:"L'enclos paroissial de Pleyben",c:'patrimoine',km:5,d:"Son calvaire monumental du XVIe siècle compte parmi les plus beaux de Bretagne.",img:'img/chaumiere.jpg'},
+    {t:"L'enclos paroissial de Pleyben",c:'patrimoine',km:4,d:"Son calvaire monumental du XVIe siècle compte parmi les plus beaux de Bretagne.",img:'img/chaumiere.jpg'},
     {t:"Châteauneuf-du-Faou",c:'patrimoine',km:7,d:"Petite cité au-dessus de l'Aulne, son musée et ses marchés.",img:'img/longere.jpg'},
     {t:"Le chemin de halage de l'Aulne",c:'balade',km:2,d:"Le canal de Nantes à Brest, à pied ou à vélo, d'écluse en écluse.",img:'img/landes.jpg'},
     {t:"Boucle de Saint-Goazec",c:'balade',km:7,d:"9,5 km faciles entre bois et rivière, environ deux heures de marche.",img:'img/landes.jpg'},
-    {t:"Le domaine de Trévarez",c:'enfants',km:10,d:"Château rose, jardins et expositions toute l'année, à Saint-Goazec.",img:'img/manoir.jpg'},
+    {t:"Le domaine de Trévarez",c:'enfants',km:10,d:"Un château au cœur d'un parc de 85 hectares, élu 3e Monument préféré des Français en 2024.",img:'img/manoir.jpg'},
     {t:"Les Montagnes Noires",c:'balade',km:20,d:"Landes, ardoisières et points de vue sur tout le centre Bretagne.",img:'img/landes.jpg'},
     {t:"Le lac Saint-Michel et les Monts d'Arrée",c:'balade',km:18,d:"Les crêtes, la tourbière et le Yeun Elez, l'endroit le plus sauvage de Bretagne.",img:'img/landes.jpg'},
-    {t:"Locronan",c:'patrimoine',km:25,d:"Petite cité de caractère, classée parmi les plus beaux villages de France.",img:'img/chaumiere.jpg'},
+    {t:"Locronan",c:'patrimoine',km:24,d:"Petite cité de caractère, classée parmi les plus beaux villages de France.",img:'img/chaumiere.jpg'},
     {t:"La plage de Pentrez",c:'mer',km:28,d:"Une longue plage de sable sur la baie de Douarnenez, à Saint-Nic.",img:'img/estran.jpg'},
-    {t:"Une crêperie à Saint-Nic",c:'gourmand',km:28,d:"Galette complète et bolée de cidre au retour de la plage.",img:'img/huitres-table.jpg'},
+    {t:"La crêperie de Saint-Côme",c:'gourmand',km:27,d:"À Saint-Nic, galettes et bolée de cidre au retour de la plage de Pentrez.",img:'img/huitres-table.jpg'},
     {t:"L'abbaye de Landévennec",c:'patrimoine',km:29,d:"Les ruines de l'abbaye au bord de l'Aulne maritime, et son musée.",img:'img/voilier.jpg'},
     {t:"La presqu'île de Crozon",c:'mer',km:40,d:"Falaises, criques turquoise et pointes sauvages.",img:'img/estran.jpg'},
     {t:"Quimper",c:'patrimoine',km:40,d:"La cathédrale, les faïenceries et les quais de l'Odet.",img:'img/chaumiere.jpg'},
-    {t:"Les marchés du coin",c:'gourmand',km:7,d:"Fruits, fromages, cidre et kouign-amann des producteurs locaux.",img:'img/huitres-table.jpg'}
+    {t:"Sentier à Gouézec",c:'balade',km:7,d:"Une boucle facile de 5,4 km, à peine plus d'une heure de marche.",img:'img/landes.jpg'},
+    {t:"Le Bistro du Canal",c:'gourmand',km:5,d:"Une halte au bord du canal à Gouézec, l'une des adresses d'Hélène.",img:'img/huitres-table.jpg'},
+    {t:"Les Caves de l'Argoat",c:'gourmand',km:8,d:"Vins, bières et spiritueux à Châteauneuf-du-Faou : le coup de cœur d'Hélène.",img:'img/huitres-table.jpg'},
+    {t:"Chatillon Chocolatier",c:'gourmand',km:4,d:"Le chocolatier de Pleyben, pour les gourmands petits et grands.",img:'img/huitres-table.jpg'},
+    {t:"Glaces paysannes à Locronan",c:'gourmand',km:24,d:"Des glaces fermières au cœur du village de granit.",img:'img/chaumiere.jpg'},
+    {t:"La forêt de Huelgoat",c:'enfants',km:30,d:"Chaos de rochers, Roche tremblante et grotte du Diable : une balade de légendes.",img:'img/landes.jpg'}
   ];
   var cats={balade:'Balade',patrimoine:'Patrimoine',mer:'Mer',enfants:'En famille',gourmand:'Gourmand'};
   A.sort(function(a,b){return a.km-b.km});
