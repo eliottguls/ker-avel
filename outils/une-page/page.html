@@ -140,15 +140,17 @@ h1,h2,h3{font-family:var(--display);font-weight:300;text-transform:uppercase;let
 .filtres{max-width:1180px;margin:56px auto 22px;display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
 .filtres button{min-height:44px;padding:8px 18px;border:1px solid var(--accent-txt);background:var(--blanc);color:var(--encre);font-family:var(--display);font-size:14px;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;transition:background-color .2s var(--ease),color .2s var(--ease)}
 .filtres button[aria-pressed="true"]{background:var(--accent-txt);color:var(--blanc)}
-.acts{max-width:1180px;margin:0 auto;list-style:none;padding:0 0 110px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.act{border:1px solid var(--brume);padding:22px 22px 20px;display:grid;grid-template-columns:auto 1fr;gap:4px 16px;align-items:start;transition:border-color .2s var(--ease),transform .2s var(--ease)}
-.act:hover{border-color:var(--laiton)}
+.acts{max-width:1240px;margin:0 auto;list-style:none;padding:0 0 110px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px 18px}
+.act{display:flex;flex-direction:column;background:var(--blanc)}
 .act[hidden]{display:none}
-.act .km{grid-row:span 3;font-family:var(--display);font-size:28px;line-height:1;color:var(--accent-txt);min-width:62px;text-align:center}
-.act .km small{display:block;font-family:var(--body);font-size:12px;letter-spacing:.1em;color:var(--encre);margin-top:4px}
-.act h3{font-size:20px;color:var(--encre)}
-.act p{margin:0;font-size:15px;line-height:1.5}
-.act .cat{font-family:var(--display);font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:var(--accent-txt)}
+.act figure{margin:0;position:relative;aspect-ratio:4/3;overflow:hidden;background:var(--lin)}
+.act figure img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
+.act:hover figure img{transform:scale(1.05)}
+.act .km{position:absolute;left:10px;top:10px;background:var(--lin);color:var(--encre);font-family:var(--display);font-weight:600;font-size:13px;letter-spacing:.08em;padding:5px 10px}
+.act .cat{position:absolute;left:0;bottom:0;background:var(--laiton);color:var(--encre);font-family:var(--display);font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;padding:5px 10px}
+.act h3{font-size:19px;color:var(--encre);margin-top:14px;line-height:1.15}
+.act p{margin:6px 0 0;font-size:15px;line-height:1.5}
+.act.coeur .km::after{content:" · coup de cœur";}
 
 /* jardins */
 .jardins-grille{display:grid;grid-template-columns:repeat(3,1fr)}
@@ -239,10 +241,12 @@ footer a{color:var(--laiton)}
 @media (max-width:1080px){
   .top nav > a:not(.btn){display:none}
   .menu{display:block}
-  .att-grille,.acts{grid-template-columns:1fr 1fr}
+  .att-grille{grid-template-columns:1fr 1fr}
+  .acts{grid-template-columns:repeat(3,minmax(0,1fr))}
   .saisons-grille{grid-template-columns:1fr 1fr}
 }
 @media (max-width:900px){
+  .acts{grid-template-columns:repeat(2,minmax(0,1fr))}
   .split,.book,.jour{grid-template-columns:1fr;min-height:0}
   .split > figure,.book > figure{min-height:64vh;order:0!important}
   .jour figure{min-height:300px}
@@ -257,7 +261,12 @@ footer a{color:var(--laiton)}
 }
 @media (max-width:620px){
   body{font-size:17px}
-  .att-grille,.acts,.saisons-grille{grid-template-columns:1fr}
+  .att-grille,.saisons-grille{grid-template-columns:1fr}
+  .acts{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px}
+  .act p{display:none}
+  .act.coeur .km::after{content:" · ♥"}
+  .act h3{font-size:16px}
+  .act .cat{font-size:11px;padding:4px 8px}
   .head{padding-block:72px 44px}
   .jour .txt{padding:32px 22px}
   .brand{font-size:17px;letter-spacing:.22em}
@@ -397,7 +406,7 @@ footer a{color:var(--laiton)}
       <article class="att rv">
         <svg class="ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 18a26 26 0 0 1 36 0M12 25a17 17 0 0 1 24 0M18 32a8 8 0 0 1 12 0"/><circle cx="24" cy="38" r="2" fill="currentColor"/></svg>
         <h3>Le Wi-Fi</h3>
-        <p>Le Wi-Fi fonctionne dans toute la maison. Le nom du réseau et le code sont dans le livret d'accueil remis à votre arrivée.</p>
+        <p>La fibre, jusqu'à 2 Gbit/s, et le Wi-Fi dans toute la maison. Le nom du réseau et le code sont dans le livret d'accueil remis à votre arrivée.</p>
       </article>
       <article class="att rv">
         <svg class="ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="16" cy="24" r="7"/><path d="M23 24h19M36 24v6M41 24v4"/></svg>
@@ -492,7 +501,7 @@ footer a{color:var(--laiton)}
   </section>
 
   <section id="reserver" class="book">
-    <figure><img src="img/maison/terrasse.jpg" alt="Terrasse ombragée du gîte face au jardin" loading="lazy"></figure>
+    <figure><img src="img/maison/salon-cheminee.jpg" alt="Salon avec fauteuils rouges devant la cheminée allumée" loading="lazy"></figure>
     <div class="txt gut"><div class="rv">
       <h2>Réservez</h2>
       <p class="sub">Au printemps, l'été, l'automne et l'hiver</p>
@@ -528,7 +537,7 @@ footer a{color:var(--laiton)}
   <div class="in">
     <div class="brand">Kergoadic<small>Lennon · Finistère</small></div>
     <div>Maison de Kergoadic<br>29190 Lennon, Bretagne</div>
-    <div><a href="https://www.instagram.com/maison_de_vacances_kergoadic/" target="_blank" rel="noopener">Instagram</a><br><span class="afournir">Contact : à compléter</span><br><small>Certaines photos sont des illustrations</small></div>
+    <div><a href="https://www.instagram.com/maison_de_vacances_kergoadic/" target="_blank" rel="noopener">Instagram</a><br><span class="afournir">Contact : à compléter</span><br><small>Photos des alentours : illustrations Unsplash</small></div>
   </div>
 </footer>
 
@@ -562,32 +571,34 @@ document.documentElement.classList.add('js');
 
   // Activités à proximité (distances depuis Lennon, approximatives)
   var A=[
-    {t:"L'enclos paroissial de Pleyben",c:'patrimoine',km:4,d:"Son calvaire monumental du XVIe siècle compte parmi les plus beaux de Bretagne.",img:'img/chaumiere.jpg'},
-    {t:"Châteauneuf-du-Faou",c:'patrimoine',km:7,d:"Petite cité au-dessus de l'Aulne, son musée et ses marchés.",img:'img/longere.jpg'},
-    {t:"Le chemin de halage de l'Aulne",c:'balade',km:2,d:"Le canal de Nantes à Brest, à pied ou à vélo, d'écluse en écluse.",img:'img/landes.jpg'},
-    {t:"Boucle de Saint-Goazec",c:'balade',km:7,d:"9,5 km faciles entre bois et rivière, environ deux heures de marche.",img:'img/landes.jpg'},
-    {t:"Le domaine de Trévarez",c:'enfants',km:10,d:"Un château au cœur d'un parc de 85 hectares, élu 3e Monument préféré des Français en 2024.",img:'img/manoir.jpg'},
-    {t:"Les Montagnes Noires",c:'balade',km:20,d:"Landes, ardoisières et points de vue sur tout le centre Bretagne.",img:'img/landes.jpg'},
-    {t:"Le lac Saint-Michel et les Monts d'Arrée",c:'balade',km:18,d:"Les crêtes, la tourbière et le Yeun Elez, l'endroit le plus sauvage de Bretagne.",img:'img/landes.jpg'},
-    {t:"Locronan",c:'patrimoine',km:24,d:"Petite cité de caractère, classée parmi les plus beaux villages de France.",img:'img/chaumiere.jpg'},
-    {t:"La plage de Pentrez",c:'mer',km:28,d:"Une longue plage de sable sur la baie de Douarnenez, à Saint-Nic.",img:'img/estran.jpg'},
-    {t:"La crêperie de Saint-Côme",c:'gourmand',km:27,d:"À Saint-Nic, galettes et bolée de cidre au retour de la plage de Pentrez.",img:'img/huitres-table.jpg'},
-    {t:"L'abbaye de Landévennec",c:'patrimoine',km:29,d:"Les ruines de l'abbaye au bord de l'Aulne maritime, et son musée.",img:'img/voilier.jpg'},
-    {t:"La presqu'île de Crozon",c:'mer',km:40,d:"Falaises, criques turquoise et pointes sauvages.",img:'img/estran.jpg'},
-    {t:"Quimper",c:'patrimoine',km:40,d:"La cathédrale, les faïenceries et les quais de l'Odet.",img:'img/chaumiere.jpg'},
-    {t:"Sentier à Gouézec",c:'balade',km:7,d:"Une boucle facile de 5,4 km, à peine plus d'une heure de marche.",img:'img/landes.jpg'},
-    {t:"Le Bistro du Canal",c:'gourmand',km:5,d:"Une halte au bord du canal à Gouézec, l'une des adresses d'Hélène.",img:'img/huitres-table.jpg'},
-    {t:"Les Caves de l'Argoat",c:'gourmand',km:8,d:"Vins, bières et spiritueux à Châteauneuf-du-Faou : le coup de cœur d'Hélène.",img:'img/huitres-table.jpg'},
-    {t:"Chatillon Chocolatier",c:'gourmand',km:4,d:"Le chocolatier de Pleyben, pour les gourmands petits et grands.",img:'img/huitres-table.jpg'},
-    {t:"Glaces paysannes à Locronan",c:'gourmand',km:24,d:"Des glaces fermières au cœur du village de granit.",img:'img/chaumiere.jpg'},
-    {t:"La forêt de Huelgoat",c:'enfants',km:30,d:"Chaos de rochers, Roche tremblante et grotte du Diable : une balade de légendes.",img:'img/landes.jpg'}
+    {t:"L'enclos paroissial de Pleyben",c:'patrimoine',km:4,d:"Son calvaire monumental du XVIe siècle compte parmi les plus beaux de Bretagne.",img:'pleyben'},
+    {t:"Chatillon Chocolatier",c:'gourmand',km:4,d:"Le chocolatier de Pleyben, pour les gourmands petits et grands.",img:'chocolat'},
+    {t:"Le chemin de halage de l'Aulne",c:'balade',km:2,d:"Le canal de Nantes à Brest, à pied ou à vélo, d'écluse en écluse.",img:'halage'},
+    {t:"Le Bistro du Canal",c:'gourmand',km:5,d:"Une halte au bord du canal à Gouézec.",img:'bistro'},
+    {t:"Sentier à Gouézec",c:'balade',km:7,d:"Une boucle facile de 5,4 km, à peine plus d'une heure de marche.",img:'gouezec'},
+    {t:"Boucle de Saint-Goazec",c:'balade',km:7,d:"9,5 km faciles entre bois et rivière, environ deux heures de marche.",img:'saint-goazec'},
+    {t:"Châteauneuf-du-Faou",c:'patrimoine',km:7,d:"Petite cité au-dessus de l'Aulne, son musée et ses marchés.",img:'chateauneuf'},
+    {t:"Les Caves de l'Argoat",c:'gourmand',km:8,d:"Vins, bières et spiritueux à Châteauneuf-du-Faou.",img:'caves',coeur:1},
+    {t:"Le domaine de Trévarez",c:'enfants',km:10,d:"Un château dans un parc de 85 hectares, élu 3e Monument préféré des Français en 2024.",img:'trevarez'},
+    {t:"Le lac Saint-Michel et les Monts d'Arrée",c:'balade',km:18,d:"Les crêtes, la tourbière et le Yeun Elez, l'endroit le plus sauvage de Bretagne.",img:'lac'},
+    {t:"Les Montagnes Noires",c:'balade',km:20,d:"Landes, ardoisières et points de vue sur tout le centre Bretagne.",img:'montagnes-noires'},
+    {t:"Locronan",c:'patrimoine',km:24,d:"Petite cité de caractère, classée parmi les plus beaux villages de France.",img:'locronan'},
+    {t:"Glaces paysannes à Locronan",c:'gourmand',km:24,d:"Des glaces fermières au cœur du village de granit.",img:'glaces'},
+    {t:"La crêperie de Saint-Côme",c:'gourmand',km:27,d:"À Saint-Nic, galettes et bolée de cidre au retour de la plage.",img:'creperie'},
+    {t:"La plage de Pentrez",c:'mer',km:28,d:"Une longue plage de sable sur la baie de Douarnenez, à Saint-Nic.",img:'pentrez'},
+    {t:"L'abbaye de Landévennec",c:'patrimoine',km:29,d:"Les ruines de l'abbaye au bord de l'Aulne maritime, et son musée.",img:'landevennec'},
+    {t:"La forêt de Huelgoat",c:'enfants',km:30,d:"Chaos de rochers, Roche tremblante et grotte du Diable : une balade de légendes.",img:'huelgoat'},
+    {t:"La presqu'île de Crozon",c:'mer',km:40,d:"Falaises, criques turquoise et pointes sauvages.",img:'crozon'},
+    {t:"Quimper",c:'patrimoine',km:40,d:"La cathédrale, les faïenceries et les quais de l'Odet.",img:'quimper'}
   ];
+  A.forEach(function(a){a.img='img/alentours/'+a.img+'.jpg'});
   var cats={balade:'Balade',patrimoine:'Patrimoine',mer:'Mer',enfants:'En famille',gourmand:'Gourmand'};
   A.sort(function(a,b){return a.km-b.km});
   var ul=document.getElementById('acts');
   A.forEach(function(a){
-    var li=document.createElement('li');li.className='act rv';li.dataset.c=a.c;
-    li.innerHTML='<span class="km">'+a.km+'<small>km</small></span><span class="cat">'+cats[a.c]+'</span><h3></h3><p></p>';
+    var li=document.createElement('li');li.className='act rv'+(a.coeur?' coeur':'');li.dataset.c=a.c;
+    li.innerHTML='<figure><img loading="lazy" alt=""><span class="km">'+a.km+' km</span><span class="cat">'+cats[a.c]+'</span></figure><h3></h3><p></p>';
+    var im=li.querySelector('img');im.src=a.img;im.alt=a.t;
     li.querySelector('h3').textContent=a.t;li.querySelector('p').textContent=a.d;ul.appendChild(li);
   });
   document.querySelectorAll('.filtres button').forEach(function(b){
