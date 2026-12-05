@@ -3,9 +3,9 @@ from pathlib import Path
 d=json.loads(Path(sys.argv[1]).read_text())
 W,H=d['W'],d['H']
 P=(203.5,181.1)
-V={'Quimper':((172.9,226.3),'end',-10,20),'Morlaix':((214.5,95.2),'start',10,4),'Roscoff':((190.5,61.7),'end',-10,0),
+V={'Quimper':((172.9,226.3),'end',-10,20),'Roscoff':((190.5,61.7),'start',10,4),
    'Brest':((115.0,137.5),'middle',0,-12),'Rennes':((537.9,199.0),'middle',0,24)}
-s=[f'<svg class="carte" viewBox="50 20 560 330" role="img" aria-labelledby="carte-titre"><title id="carte-titre">La maison de Kergoadic se trouve à Lennon, au centre du Finistère, entre Quimper, Brest, Morlaix et Roscoff</title>',
+s=[f'<svg class="carte" viewBox="50 20 560 330" role="img" aria-labelledby="carte-titre"><title id="carte-titre">La maison de Kergoadic se trouve à Lennon, au centre du Finistère, entre Quimper, Brest et Roscoff</title>',
    f'<rect class="mer" x="50" y="20" width="560" height="330"/><path class="voisins" d="{d["voisins"]}"/><path class="terre" d="{d["bzh"]}"/>']
 for n,((x,y),a,dx,dy) in V.items():
     mx,my=(P[0]+x)/2,(P[1]+y)/2; nx,ny=-(y-P[1]),(x-P[0]); L=(nx*nx+ny*ny)**.5 or 1; k=.12
