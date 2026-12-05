@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Maison de Kergoadic · gîte à Lennon, au cœur du Finistère</title>
+<meta name="description" content="La Maison de Kergoadic, longère en pierre et grand jardin à Lennon, au centre du Finistère. Ouverte toute l'année, à 40 minutes de Quimper, Brest et Morlaix.">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Maison de Kergoadic · Lennon, Finistère">
+<meta property="og:description" content="Longère en pierre et grand jardin au cœur de la Bretagne, ouverte toute l'année.">
+<meta property="og:image" content="img/maison/jardin-enfants.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VacationRental","name":"Maison de Kergoadic","description":"Longère en pierre avec grand jardin à Lennon, au centre du Finistère, ouverte toute l'année.","address":{"@type":"PostalAddress","addressLocality":"Lennon","postalCode":"29190","addressRegion":"Bretagne","addressCountry":"FR"},"geo":{"@type":"GeoCoordinates","latitude":48.1967,"longitude":-3.8986},"containsPlace":{"@type":"Accommodation","additionalType":"EntirePlace","amenityFeature":[{"@type":"LocationFeatureSpecification","name":"Jardin","value":true},{"@type":"LocationFeatureSpecification","name":"Terrasse","value":true},{"@type":"LocationFeatureSpecification","name":"Cuisine équipée","value":true}]}}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Federo&family=Josefin+Sans:wght@300;400;600&display=swap">
+<style>
+:root{
+  --laiton:#b8955a; --laiton-clair:#d8c49a; --laiton-fonce:#8a6a35;
+  --ardoise:#23343f; --ardoise-2:#3e5666; --brume:#dfe5e8;
+  --lin:#f1ede6; --blanc:#fff; --encre:#1f262b;
+  --display:"Federo","Josefin Sans","Futura","Century Gothic",sans-serif;
+  --body:"Josefin Sans","Futura","Century Gothic","Helvetica Neue",Arial,sans-serif;
+  --ease:cubic-bezier(.2,.7,.2,1);
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{background:var(--blanc);color:var(--encre);font-family:var(--body);font-weight:300;font-size:18px;line-height:1.7;margin:0;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+.gut{padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--display);font-weight:400;text-transform:uppercase;letter-spacing:.02em;text-wrap:balance;margin:0;line-height:1.04}
+.sub{font-size:17px;letter-spacing:.06em;margin:14px 0 0;font-weight:400}
+.rule{display:block;width:34px;height:3px;background:currentColor;margin:26px auto}
+.btn{display:inline-flex;align-items:center;min-height:44px;background:var(--laiton-fonce);color:var(--blanc);font-family:var(--display);font-size:16px;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;padding:9px 22px;border:0;cursor:pointer;transition:background-color .2s var(--ease)}
+.btn:hover{background:var(--ardoise)}
+.btn.clair{background:var(--lin);color:var(--encre)}
+.btn.clair:hover{background:var(--laiton-clair)}
+:focus-visible{outline:2px solid var(--laiton);outline-offset:3px}
+/* contenu à fournir par la propriétaire : visible dans l'aperçu */
+.afournir{background:repeating-linear-gradient(135deg,transparent 0 6px,rgba(184,149,90,.14) 6px 12px);outline:1px dashed var(--laiton);outline-offset:2px}
+.afournir-tag{display:inline-block;font-family:var(--body);font-weight:600;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--laiton-fonce);background:var(--lin);padding:2px 8px;margin-left:6px;vertical-align:middle}
+.apercu{position:fixed;z-index:40;left:max(12px,env(safe-area-inset-left,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px));background:var(--ardoise);color:var(--lin);font-size:12px;letter-spacing:.08em;padding:6px 12px}
+
+/* en-tête */
+.top{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.96);backdrop-filter:saturate(1.2);border-bottom:1px solid var(--lin)}
+.top .in{max-width:1280px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:20px;padding-block:12px}
+.brand{font-family:var(--display);font-size:26px;letter-spacing:.08em;line-height:1;text-transform:uppercase;color:var(--ardoise);text-decoration:none;text-align:center}
+.brand small{display:block;font-family:var(--body);font-size:10px;letter-spacing:.3em;margin-top:5px;color:var(--laiton-fonce);font-weight:600}
+.top nav{display:flex;align-items:center;gap:22px;font-family:var(--display);font-size:14px;letter-spacing:.06em;text-transform:uppercase}
+.top nav > a:not(.btn){color:var(--encre);text-decoration:none;padding:10px 0;position:relative}
+.top nav > a:not(.btn)::after{content:"";position:absolute;left:0;right:0;bottom:4px;height:2px;background:var(--laiton);transform:scaleX(0);transition:transform .25s var(--ease)}
+.top nav > a:not(.btn):hover::after,.top nav > a[aria-current]::after{transform:scaleX(1)}
+.menu{display:none;position:relative}
+.menu summary{list-style:none;cursor:pointer;min-height:44px;display:flex;align-items:center;padding:0 12px;border:1px solid var(--ardoise);color:var(--ardoise)}
+.menu summary::-webkit-details-marker{display:none}
+.menu-liens{position:absolute;right:0;top:calc(100% + 8px);background:var(--blanc);border:1px solid var(--lin);box-shadow:0 12px 30px rgba(31,38,43,.12);display:grid;min-width:220px}
+.menu-liens a{padding:12px 18px;text-decoration:none;color:var(--encre);border-bottom:1px solid var(--lin)}
+
+/* accueil */
+.band{height:18px;background:linear-gradient(90deg,var(--ardoise) 0 60%,var(--laiton) 60%)}
+.hero{position:relative;height:min(88vh,860px);min-height:480px;display:flex;align-items:flex-end;justify-content:center;color:var(--blanc);text-align:center;overflow:hidden}
+.hero > img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 60%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(23,32,39,.72) 0%,rgba(23,32,39,.18) 55%,transparent 100%)}
+.hero .in{position:relative;z-index:1;padding-block:0 10vh}
+.hero h1{font-size:clamp(56px,11vw,160px);letter-spacing:.05em;text-shadow:0 2px 40px rgba(0,0,0,.25)}
+.hero .sub{font-size:clamp(16px,1.6vw,20px);text-shadow:0 1px 12px rgba(0,0,0,.35)}
+.annee{display:inline-block;margin-top:22px;border:1px solid var(--laiton-clair);color:var(--laiton-clair);font-family:var(--display);font-size:15px;letter-spacing:.14em;text-transform:uppercase;padding:8px 16px}
+
+/* bandeau « en ce moment » */
+.moment{background:var(--ardoise);color:var(--lin)}
+.moment .in{max-width:1280px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:0}
+.moment .case{padding:22px 18px;border-left:1px solid rgba(241,237,230,.14);min-width:0}
+.moment .case:first-child{border-left:0}
+.moment .lbl{display:block;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--laiton-clair);font-weight:600}
+.moment .val{display:block;font-family:var(--display);font-size:22px;letter-spacing:.04em;text-transform:uppercase;line-height:1.25;margin-top:6px}
+
+/* moitié photo, moitié texte */
+.split{display:grid;grid-template-columns:1fr 1fr;min-height:min(88vh,820px)}
+.split > figure{margin:0;position:relative;overflow:hidden;min-height:100%}
+.split > figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.split .txt{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding-block:80px;min-width:0}
+.split .txt .inner{max-width:470px}
+.split.rev > figure{order:2}
+.split > figure img.facade{height:150%;object-position:50% 0}
+.split h2,.split h3{font-size:clamp(38px,4.4vw,64px)}
+.split p{margin:0 0 1em}
+.btns{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:18px}
+.c-blanc{background:var(--blanc)} .c-blanc h2,.c-blanc h3{color:var(--ardoise)} .c-blanc .rule{color:var(--laiton)}
+.c-lin{background:var(--lin)} .c-lin h2,.c-lin h3{color:var(--laiton-fonce)} .c-lin .rule{color:var(--laiton)}
+.c-ardoise{background:var(--ardoise);color:var(--lin)} .c-ardoise h2,.c-ardoise h3{color:var(--laiton-clair)} .c-ardoise .rule{color:var(--laiton)}
+.c-laiton{background:var(--laiton);color:var(--encre)} .c-laiton h2,.c-laiton h3{color:var(--ardoise)} .c-laiton .rule{color:var(--ardoise)}
+.facts{list-style:none;padding:0;margin:8px auto 0;display:grid;grid-template-columns:1fr 1fr;gap:2px;font-size:15px;max-width:420px}
+.facts li{background:rgba(255,255,255,.08);padding:12px 8px;line-height:1.3}
+.c-blanc .facts li,.c-lin .facts li{background:var(--lin)}
+.facts b{display:block;font-family:var(--display);font-weight:400;font-size:26px;letter-spacing:.02em}
+
+/* titres de section */
+.head{text-align:center;padding-block:100px 64px}
+.head h2{font-size:clamp(42px,6vw,84px);color:var(--ardoise)}
+.head .rule{color:var(--laiton)}
+.head p{max-width:56ch;margin:0 auto}
+.head .kicker{display:block;font-size:13px;letter-spacing:.24em;text-transform:uppercase;color:var(--laiton-fonce);font-weight:600;margin-bottom:14px}
+.head.sombre{background:var(--ardoise);color:var(--lin)} .head.sombre h2{color:var(--laiton-clair)} .head.sombre .kicker{color:var(--laiton-clair)}
+
+.room-meta{list-style:none;padding:0;margin:20px 0 0;display:flex;flex-wrap:wrap;justify-content:center;gap:8px 18px;font-size:14px;letter-spacing:.1em;text-transform:uppercase;font-weight:400}
+
+/* attentions de la maison */
+.attentions{background:var(--lin);padding-bottom:110px}
+.att-grille{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.att{background:var(--blanc);border-top:3px solid var(--laiton);padding:28px 26px 24px;display:flex;flex-direction:column}
+.att .ico{width:44px;height:44px;color:var(--laiton-fonce)}
+.att h3{font-size:24px;color:var(--ardoise);margin-top:16px}
+.att p{margin:10px 0 0;font-size:16px;line-height:1.6}
+.att details{margin-top:14px;border-top:1px solid var(--lin);padding-top:10px}
+.att summary{cursor:pointer;min-height:44px;display:flex;align-items:center;justify-content:space-between;font-family:var(--display);text-transform:uppercase;letter-spacing:.06em;font-size:14px;color:var(--laiton-fonce);list-style:none}
+.att summary::-webkit-details-marker{display:none}
+.att summary::after{content:"+";font-size:22px;transition:transform .2s var(--ease)}
+.att details[open] summary::after{transform:rotate(45deg)}
+.att ol{margin:6px 0 0;padding-left:20px;font-size:16px;line-height:1.6}
+.att ol li{margin-bottom:6px}
+
+/* alentours */
+.alentours{background:var(--blanc)}
+.jour{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:1.25fr 1fr;background:var(--ardoise);color:var(--lin)}
+.jour figure{margin:0;position:relative;min-height:420px;overflow:hidden}
+.jour figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .5s var(--ease),transform 6s linear}
+.jour .txt{padding:44px 40px;display:flex;flex-direction:column;justify-content:center}
+.jour .lbl{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--laiton-clair);font-weight:600}
+.jour h3{font-size:clamp(32px,3.4vw,48px);color:var(--blanc);margin-top:12px}
+.jour .dist{font-family:var(--display);color:var(--laiton-clair);letter-spacing:.08em;text-transform:uppercase;margin-top:10px}
+.jour p{margin:14px 0 0}
+.jour .nav{display:flex;gap:10px;margin-top:26px;align-items:center}
+.jour .nav button{width:44px;height:44px;border:1px solid var(--laiton-clair);background:transparent;color:var(--laiton-clair);font-size:20px;cursor:pointer}
+.jour .nav button:hover{background:var(--laiton);color:var(--ardoise)}
+.jour .nav span{font-size:14px;letter-spacing:.1em;margin-left:6px}
+.filtres{max-width:1180px;margin:56px auto 22px;display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.filtres button{min-height:44px;padding:8px 18px;border:1px solid var(--ardoise);background:var(--blanc);color:var(--ardoise);font-family:var(--display);font-size:14px;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;transition:background-color .2s var(--ease),color .2s var(--ease)}
+.filtres button[aria-pressed="true"]{background:var(--ardoise);color:var(--lin)}
+.acts{max-width:1180px;margin:0 auto;list-style:none;padding:0 0 110px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.act{border:1px solid var(--brume);padding:22px 22px 20px;display:grid;grid-template-columns:auto 1fr;gap:4px 16px;align-items:start;transition:border-color .2s var(--ease),transform .2s var(--ease)}
+.act:hover{border-color:var(--laiton)}
+.act[hidden]{display:none}
+.act .km{grid-row:span 3;font-family:var(--display);font-size:28px;line-height:1;color:var(--laiton-fonce);min-width:62px;text-align:center}
+.act .km small{display:block;font-family:var(--body);font-size:12px;letter-spacing:.1em;color:var(--encre);margin-top:4px}
+.act h3{font-size:20px;color:var(--ardoise)}
+.act p{margin:0;font-size:15px;line-height:1.5}
+.act .cat{font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:var(--ardoise-2)}
+
+/* jardins */
+.jardins-grille{display:grid;grid-template-columns:repeat(3,1fr)}
+.jardins-grille figure{margin:0;position:relative;min-height:min(70vh,620px);overflow:hidden;display:flex;align-items:flex-end;color:var(--blanc)}
+.jardins-grille figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.jardins-grille figure:hover img{transform:scale(1.04)}
+.jardins-grille figcaption{position:relative;padding:30px 28px;background:linear-gradient(0deg,rgba(23,32,39,.75),transparent);width:100%}
+.jardins-grille b{display:block;font-family:var(--display);font-weight:400;font-size:clamp(26px,2.6vw,38px);text-transform:uppercase;line-height:1.05}
+
+/* toute l'année */
+.saisons{background:var(--lin);padding-bottom:110px}
+.saisons-grille{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.saison{background:var(--blanc);padding:28px 24px;border-top:3px solid var(--brume);transition:border-color .3s var(--ease)}
+.saison.maintenant{border-color:var(--laiton);box-shadow:0 14px 34px rgba(31,38,43,.08)}
+.saison h3{font-size:26px;color:var(--ardoise)}
+.saison .now{display:none;font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;color:var(--laiton-fonce);margin-bottom:8px}
+.saison.maintenant .now{display:block}
+.saison p{margin:10px 0 0;font-size:16px;line-height:1.6}
+
+/* questions */
+.faq{padding-bottom:100px}
+.faq-liste{max-width:820px;margin:0 auto}
+.faq details{border-bottom:1px solid var(--brume)}
+.faq summary{cursor:pointer;min-height:56px;display:flex;align-items:center;justify-content:space-between;gap:16px;font-family:var(--display);font-size:20px;text-transform:uppercase;letter-spacing:.03em;color:var(--ardoise);list-style:none;padding:12px 0}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--laiton-fonce);font-size:26px;transition:transform .2s var(--ease)}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{margin:0 0 20px}
+
+/* réserver */
+.book{display:grid;grid-template-columns:1fr 1fr}
+.book > figure{margin:0;position:relative;min-height:560px;overflow:hidden}
+.book > figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.book .txt{background:var(--laiton);color:var(--encre);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding-block:80px;min-width:0}
+.book h2{font-size:clamp(40px,5vw,72px);color:var(--ardoise)}
+.book .rule{color:var(--ardoise)}
+.book p{max-width:40ch;margin:0 0 10px}
+.book .btn.clair{background:var(--blanc)}
+
+/* venir : carte */
+.venir{background:var(--ardoise);color:var(--lin);padding-block:100px}
+.venir .in{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:1.5fr 1fr;gap:48px;align-items:center}
+.venir h2{font-size:clamp(38px,4.6vw,64px);color:var(--laiton-clair)}
+.venir .rule{color:var(--laiton);margin-left:0}
+.carte{width:100%;height:auto;display:block}
+.carte .mer{fill:#2b3f4c}
+.carte .voisins{fill:#33495a}
+.carte .terre{fill:#e9e3d8;stroke:#c9bfae;stroke-width:.6}
+.carte .route{fill:none;stroke:var(--laiton);stroke-width:2;stroke-dasharray:4 5;opacity:.85}
+.carte .route.dessine{stroke-dasharray:var(--len);stroke-dashoffset:var(--len)}
+.carte .route.on{stroke-width:3.5;opacity:1}
+.carte .ville{fill:var(--ardoise);stroke:#e9e3d8;stroke-width:1.5}
+.carte text{font-family:var(--display);font-size:14px;fill:var(--ardoise);letter-spacing:.06em;text-transform:uppercase;paint-order:stroke;stroke:#e9e3d8;stroke-width:3px;stroke-linejoin:round}
+.carte .pin path{fill:var(--laiton-fonce)}
+.carte .pin .oeil{fill:#fff}
+.carte .halo{fill:var(--laiton);opacity:.25;transform-origin:center;transform-box:fill-box}
+.carte .nom{font-size:16px;fill:var(--laiton-fonce)}
+.trajets{list-style:none;padding:0;margin:24px 0 0}
+.trajets li{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-bottom:1px solid rgba(241,237,230,.16);padding:12px 6px;cursor:default;transition:background-color .2s var(--ease)}
+.trajets li:hover,.trajets li:focus-within,.trajets li.on{background:rgba(184,149,90,.14)}
+.trajets b{font-family:var(--display);font-weight:400;font-size:20px;letter-spacing:.06em;text-transform:uppercase}
+.trajets span{color:var(--laiton-clair);white-space:nowrap}
+.trajets small{display:block;font-size:14px;color:var(--brume)}
+.venir .btn{margin-top:26px}
+
+footer.foot{background:var(--encre);color:var(--lin);font-size:15px}
+footer .in{max-width:1280px;margin:0 auto;display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px;padding-block:52px 70px}
+footer .brand{color:var(--lin)}
+footer a{color:var(--laiton-clair)}
+
+/* apparition au défilement, sobre */
+.rv{opacity:1}
+@media (prefers-reduced-motion:no-preference){
+  .js .rv{opacity:0;transform:translateY(18px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+  .js .rv.vu{opacity:1;transform:none}
+  .hero h1{animation:monte 1.2s var(--ease) both}
+  @keyframes monte{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+  .carte .halo{animation:pouls 2.4s ease-out infinite}
+  @keyframes pouls{0%{transform:scale(.6);opacity:.45}100%{transform:scale(1.8);opacity:0}}
+  .carte .route.dessine.vu{transition:stroke-dashoffset 1.4s var(--ease);stroke-dashoffset:0}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.carte .route.dessine{stroke-dashoffset:0}}
+
+@media (max-width:1080px){
+  .top nav > a:not(.btn){display:none}
+  .menu{display:block}
+  .att-grille,.acts{grid-template-columns:1fr 1fr}
+  .saisons-grille{grid-template-columns:1fr 1fr}
+}
+@media (max-width:900px){
+  .split,.book,.jour{grid-template-columns:1fr;min-height:0}
+  .split > figure,.book > figure{min-height:64vh;order:0!important}
+  .jour figure{min-height:300px}
+  .split > figure:has(.facade){min-height:50vh}
+  .split > figure img.facade{height:200%}
+  .jardins-grille{grid-template-columns:1fr}
+  .jardins-grille figure{min-height:56vh}
+  .venir .in{grid-template-columns:1fr}
+  .moment .in{grid-template-columns:1fr 1fr}
+  .moment .case:nth-child(3){border-left:0}
+  .moment .case:nth-child(n+3){border-top:1px solid rgba(241,237,230,.14)}
+}
+@media (max-width:620px){
+  body{font-size:17px}
+  .att-grille,.acts,.saisons-grille{grid-template-columns:1fr}
+  .head{padding-block:72px 44px}
+  .jour .txt{padding:32px 22px}
+  .brand{font-size:21px}
+  .top .btn{padding:9px 14px;font-size:14px}
+  .moment .val{font-size:18px}
+  .moment .case{padding:16px 14px}
+}
+</style>
+</head>
+<body>
+<div class="apercu">Aperçu · les zones hachurées attendent les infos de la maison</div>
+
+<header class="top gut">
+  <div class="in">
+    <a class="brand" href="#accueil">Kergoadic<small>Lennon · Finistère</small></a>
+    <nav aria-label="Navigation principale">
+      <a href="#maison">La maison</a><a href="#chambres">Chambres</a><a href="#attentions">Attentions</a><a href="#alentours">Alentours</a><a href="#jardins">Jardins</a><a href="#venir">Venir</a>
+      <details class="menu"><summary>Menu</summary><div class="menu-liens"><a href="#maison">La maison</a><a href="#chambres">Chambres</a><a href="#attentions">Les attentions</a><a href="#alentours">Alentours</a><a href="#jardins">Jardins</a><a href="#annee">Toute l'année</a><a href="#venir">Venir</a><a href="#reserver">Réserver</a></div></details>
+      <a class="btn" data-airbnb target="_blank" rel="noopener" href="https://www.airbnb.fr/">Réservez</a>
+    </nav>
+  </div>
+</header>
+
+<main id="accueil">
+  <div class="band"></div>
+  <section class="hero gut" aria-label="Accueil">
+    <img src="img/maison/jardin-enfants.jpg" alt="Enfants qui courent dans le grand jardin de la maison" fetchpriority="high">
+    <div class="in">
+      <h1>Kergoadic</h1>
+      <p class="sub">Une longère en pierre et son grand jardin, au cœur du Finistère</p>
+      <span class="annee">Ouverte toute l'année</span>
+    </div>
+  </section>
+
+  <section class="moment" aria-label="En ce moment à Lennon">
+    <div class="in">
+      <div class="case"><span class="lbl">Aujourd'hui</span><span class="val" id="m-date">—</span></div>
+      <div class="case"><span class="lbl">Saison</span><span class="val" id="m-saison">—</span></div>
+      <div class="case"><span class="lbl">Lever du soleil</span><span class="val" id="m-lever">—</span></div>
+      <div class="case"><span class="lbl">Coucher du soleil</span><span class="val" id="m-coucher">—</span></div>
+    </div>
+  </section>
+
+  <section id="maison" class="split rev">
+    <figure><img src="img/maison/facade.jpg" alt="Façade de la longère en pierre aux volets bleus" loading="lazy" class="facade"></figure>
+    <div class="txt c-blanc gut"><div class="inner rv">
+      <h2>Pierre, ardoise et grand air</h2>
+      <p class="sub">Une longère bretonne à Lennon, entre Aulne et Montagnes Noires</p>
+      <span class="rule"></span>
+      <p>Murs de granit, toit d'ardoise, volets bleus : la maison de Kergoadic a gardé l'allure des longères du centre Bretagne, avec le confort d'une maison de famille.</p>
+      <p>On s'y retrouve en famille ou entre amis, autour du grand îlot de la cuisine, au coin des livres ou dehors, sous le parasol de la terrasse.</p>
+      <div class="btns"><a class="btn" data-airbnb target="_blank" rel="noopener" href="https://www.airbnb.fr/">Je réserve</a></div>
+    </div></div>
+  </section>
+
+  <section class="split">
+    <figure><img src="img/maison/cuisine.jpg" alt="Cuisine claire avec grand îlot en bois, tabourets et piano de cuisson" loading="lazy"></figure>
+    <div class="txt c-ardoise gut"><div class="inner rv">
+      <h2>La cuisine, cœur de la maison</h2>
+      <p class="sub">Un îlot pour cuisiner à plusieurs</p>
+      <span class="rule"></span>
+      <p>Piano de cuisson, grand îlot en bois et lumière du matin : on y prépare les crêpes du goûter comme les dîners qui s'éternisent.</p>
+      <ul class="facts">
+        <li class="afournir"><b>?</b>personnes</li>
+        <li class="afournir"><b>?</b>chambres</li>
+        <li><b>365</b>jours par an</li>
+        <li><b>40 min</b>de Quimper</li>
+      </ul>
+    </div></div>
+  </section>
+
+  <section id="chambres" aria-labelledby="t-ch">
+    <div class="head gut rv">
+      <span class="kicker">Dormir à Kergoadic</span>
+      <h2 id="t-ch">Les chambres</h2>
+      <span class="rule"></span>
+      <p>Des chambres simples et chaleureuses, lits faits à l'arrivée, chacune avec sa propre couleur.</p>
+    </div>
+    <article class="split">
+      <figure><img src="img/maison/chambre-tropicale.jpg" alt="Chambre double aux tableaux colorés et dessus-de-lit à carreaux" loading="lazy"></figure>
+      <div class="txt c-laiton gut"><div class="inner rv">
+        <h3>La chambre des peintres</h3>
+        <p class="sub">Tableaux colorés et lumière du jardin</p>
+        <span class="rule"></span>
+        <p>Un grand lit, deux tables de chevet en bois et des toiles aux couleurs vives qui réveillent la pièce.</p>
+        <ul class="room-meta afournir"><li>Lit ?</li><li>? m²</li><li>Vue jardin</li></ul>
+      </div></div>
+    </article>
+    <article class="split rev">
+      <figure><img src="img/maison/chambre-verte.jpg" alt="Chambre double au mur de cadres et plaid vert" loading="lazy"></figure>
+      <div class="txt c-lin gut"><div class="inner rv">
+        <h3>La chambre verte</h3>
+        <p class="sub">Calme et douce, sous les cadres</p>
+        <span class="rule"></span>
+        <p>Linge blanc, plaid vert tilleul et un mur de cadres où l'on croise paysages et vache des Highlands.</p>
+        <ul class="room-meta afournir"><li>Lit ?</li><li>? m²</li></ul>
+      </div></div>
+    </article>
+    <article class="split">
+      <figure><img src="img/maison/chambre-plaid.jpg" alt="Chambre double avec plaid rose et gris et lampes de chevet" loading="lazy"></figure>
+      <div class="txt c-ardoise gut"><div class="inner rv">
+        <h3>La chambre du plaid</h3>
+        <p class="sub">Cocon pour les soirs d'hiver</p>
+        <span class="rule"></span>
+        <p>Tête de lit capitonnée, plaid de laine et lampes de chevet : la chambre idéale quand le vent souffle dehors.</p>
+        <ul class="room-meta afournir"><li>Lit ?</li><li>? m²</li></ul>
+      </div></div>
+    </article>
+  </section>
+
+  <section id="attentions" class="attentions" aria-labelledby="t-att">
+    <div class="head gut rv">
+      <span class="kicker">Le mode d'emploi, en douceur</span>
+      <h2 id="t-att">Les attentions de la maison</h2>
+      <span class="rule"></span>
+      <p>Chaque maison a ses petites habitudes. Voici celles de Kergoadic, pour vous sentir chez vous dès le premier soir.</p>
+    </div>
+    <div class="att-grille gut">
+      <article class="att rv">
+        <svg class="ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 40V22a16 16 0 0 1 32 0v18z"/><path d="M16 40V28a8 8 0 0 1 16 0v12"/><path d="M20 34h8M24 10V6"/></svg>
+        <h3>Démarrer le four</h3>
+        <p>Le four a son caractère. On vous explique comment l'allumer et à quel moment glisser le pain ou la tarte.</p>
+        <details><summary>Pas à pas</summary><ol class="afournir"><li>Étape 1 à compléter</li><li>Étape 2 à compléter</li><li>Le petit conseil de la maison</li></ol></details>
+      </article>
+      <article class="att rv">
+        <svg class="ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M24 42c-8 0-12-5-12-11 0-7 6-10 8-17 4 4 4 8 4 10 2-2 3-5 3-8 5 4 9 9 9 15 0 6-4 11-12 11z"/></svg>
+        <h3>Le feu de bois</h3>
+        <p>Pour les soirées d'automne et d'hiver : où trouver le bois, comment lancer la flambée et la laisser s'éteindre.</p>
+        <details><summary>Pas à pas</summary><ol class="afournir"><li>Cheminée ou poêle ? à préciser</li><li>Bois fourni : à préciser</li><li>Consignes de sécurité</li></ol></details>
+      </article>
+      <article class="att rv">
+        <svg class="ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 14h24l-2 28H14z"/><path d="M8 14h32M19 14V8h10v6M20 22v14M28 22v14"/></svg>
+        <h3>Le tri et les poubelles</h3>
+        <p>Où déposer les bacs et quels jours passe la collecte à Lennon. Le composteur est au fond du jardin.</p>
+        <details><summary>Les jours de collecte</summary><ol class="afournir"><li>Ordures ménagères : jour à préciser</li><li>Emballages : jour à préciser</li><li>Verre : point d'apport le plus proche</li></ol></details>
+      </article>
+      <article class="att rv">
+        <svg class="ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 18a26 26 0 0 1 36 0M12 25a17 17 0 0 1 24 0M18 32a8 8 0 0 1 12 0"/><circle cx="24" cy="38" r="2" fill="currentColor"/></svg>
+        <h3>Le Wi-Fi</h3>
+        <p>Une connexion dans toute la maison. Le nom du réseau et le code sont dans le livret d'accueil, sur la table de l'entrée.</p>
+      </article>
+      <article class="att rv">
+        <svg class="ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="16" cy="24" r="7"/><path d="M23 24h19M36 24v6M41 24v4"/></svg>
+        <h3>Arrivée et départ</h3>
+        <p>Les heures d'arrivée et de départ, la boîte à clés et le petit tour à faire avant de refermer la porte.</p>
+        <details><summary>Les horaires</summary><ol class="afournir"><li>Arrivée à partir de : à préciser</li><li>Départ avant : à préciser</li><li>Ménage de fin de séjour : à préciser</li></ol></details>
+      </article>
+      <article class="att rv">
+        <svg class="ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 20h28l-3 20H13z"/><path d="M17 20c0-6 3-10 7-10s7 4 7 10"/></svg>
+        <h3>Les bonnes adresses</h3>
+        <p>Boulanger, marché, producteurs du coin : les adresses que la maison partage avec ses hôtes.</p>
+        <details><summary>Nos adresses</summary><ol class="afournir"><li>Boulangerie : à compléter</li><li>Marché et jour : à compléter</li><li>Producteurs : à compléter</li></ol></details>
+      </article>
+    </div>
+  </section>
+
+  <section id="alentours" class="alentours" aria-labelledby="t-al">
+    <div class="head gut rv">
+      <span class="kicker">À faire autour de Lennon</span>
+      <h2 id="t-al">Les alentours</h2>
+      <span class="rule"></span>
+      <p>Au centre du Finistère, tout est à portée : les Monts d'Arrée, la vallée de l'Aulne, Locronan, la presqu'île de Crozon et les plages de la baie de Douarnenez.</p>
+    </div>
+    <div class="gut">
+      <article class="jour rv" aria-live="polite">
+        <figure><img id="j-img" src="img/landes.jpg" alt="" loading="lazy"></figure>
+        <div class="txt">
+          <span class="lbl" id="j-lbl">L'idée du jour</span>
+          <h3 id="j-titre">—</h3>
+          <span class="dist" id="j-dist"></span>
+          <p id="j-texte"></p>
+          <div class="nav"><button type="button" id="j-prec" aria-label="Idée précédente">‹</button><button type="button" id="j-suiv" aria-label="Idée suivante">›</button><span id="j-pos"></span></div>
+        </div>
+      </article>
+      <div class="filtres" role="group" aria-label="Filtrer les activités">
+        <button type="button" aria-pressed="true" data-f="tout">Tout</button>
+        <button type="button" aria-pressed="false" data-f="balade">Balades</button>
+        <button type="button" aria-pressed="false" data-f="patrimoine">Patrimoine</button>
+        <button type="button" aria-pressed="false" data-f="mer">Mer</button>
+        <button type="button" aria-pressed="false" data-f="enfants">En famille</button>
+        <button type="button" aria-pressed="false" data-f="gourmand">Gourmand</button>
+      </div>
+      <ul class="acts" id="acts"></ul>
+    </div>
+  </section>
+
+  <section id="jardins" aria-labelledby="t-ja">
+    <div class="head sombre gut">
+      <div class="rv">
+      <span class="kicker">La vie des jardins</span>
+      <h2 id="t-ja">Les jardins</h2>
+      <span class="rule"></span>
+      <p>Autour de la longère, un grand jardin vit au rythme des saisons : la pelouse où l'on court, les massifs en fleurs, la terrasse ombragée pour les déjeuners qui durent.</p>
+      <p class="afournir" style="margin-top:14px">Surface du terrain, potager, arbres fruitiers, jeux, animaux : à compléter.</p>
+      </div>
+    </div>
+    <div class="jardins-grille">
+      <figure><img src="img/maison/jardin-enfants.jpg" alt="Pelouse du jardin bordée d'arbres et de massifs" loading="lazy"><figcaption><b>La grande pelouse</b>Pour les jeux des enfants et les siestes à l'ombre</figcaption></figure>
+      <figure><img src="img/maison/terrasse.jpg" alt="Terrasse ombragée, table et chaises jaunes face au jardin" loading="lazy"><figcaption><b>La terrasse</b>Le café du matin et les dîners d'été sous le parasol</figcaption></figure>
+      <figure><img src="img/hortensias.jpg" alt="Hortensias en fleurs" loading="lazy"><figcaption><b>Les massifs</b>Hortensias et fleurs de saison, du printemps à l'automne</figcaption></figure>
+    </div>
+  </section>
+
+  <section id="annee" class="saisons" aria-labelledby="t-an">
+    <div class="head gut rv">
+      <span class="kicker">Ouverte toute l'année</span>
+      <h2 id="t-an">Toute l'année</h2>
+      <span class="rule"></span>
+      <p>La maison vous accueille en toute saison. Chacune a ses plaisirs.</p>
+    </div>
+    <div class="saisons-grille gut">
+      <article class="saison rv" data-s="printemps"><span class="now">En ce moment</span><h3>Printemps</h3><p>Les ajoncs fleurissent sur les crêtes, les balades le long de l'Aulne reprennent.</p></article>
+      <article class="saison rv" data-s="ete"><span class="now">En ce moment</span><h3>Été</h3><p>Les plages de la baie de Douarnenez à 30 minutes, les festoù-noz et les dîners dehors.</p></article>
+      <article class="saison rv" data-s="automne"><span class="now">En ce moment</span><h3>Automne</h3><p>Champignons en forêt, bruyère sur les Monts d'Arrée et premières flambées.</p></article>
+      <article class="saison rv" data-s="hiver"><span class="now">En ce moment</span><h3>Hiver</h3><p>Le feu de bois, les crêpes, les grandes marches au vent puis le retour au chaud.</p></article>
+    </div>
+  </section>
+
+  <section id="questions" class="faq gut" aria-labelledby="t-faq">
+    <div class="head rv" style="padding-bottom:40px">
+      <h2 id="t-faq">Vos questions</h2>
+      <span class="rule"></span>
+    </div>
+    <div class="faq-liste">
+      <details><summary>Où se trouve la maison ?</summary><p>À Lennon, dans le Finistère, au centre de la Bretagne. Quimper est à environ 40 minutes, Brest et Morlaix à environ 50 minutes, Roscoff à une heure et Rennes à deux heures.</p></details>
+      <details><summary>La maison est-elle ouverte toute l'année ?</summary><p>Oui, la maison se loue en toute saison, de la semaine d'été au week-end d'hiver au coin du feu.</p></details>
+      <details><summary>Comment réserver ?</summary><p>Les réservations se font sur notre annonce Airbnb, où le calendrier est à jour. Pour une question avant de réserver, écrivez-nous.</p></details>
+      <details><summary>Combien de personnes peut-on accueillir ?</summary><p class="afournir">Nombre de personnes, de chambres et de lits : à compléter.</p></details>
+      <details><summary>Que faire autour de Lennon ?</summary><p>Randonner dans les Monts d'Arrée et les Montagnes Noires, suivre l'Aulne à vélo, visiter Locronan, Pleyben ou le domaine de Trévarez, et rejoindre les plages de la presqu'île de Crozon.</p></details>
+    </div>
+  </section>
+
+  <section id="reserver" class="book">
+    <figure><img src="img/maison/terrasse.jpg" alt="Terrasse ombragée du gîte face au jardin" loading="lazy"></figure>
+    <div class="txt gut"><div class="rv">
+      <h2>Réservez</h2>
+      <p class="sub">Au printemps, l'été, l'automne et l'hiver</p>
+      <span class="rule"></span>
+      <p>La maison est ouverte toute l'année. Le calendrier et les tarifs sont à jour sur notre annonce.</p>
+      <p class="afournir">Durée minimale, jours d'arrivée : à compléter.</p>
+      <div class="btns"><a class="btn" data-airbnb target="_blank" rel="noopener" href="https://www.airbnb.fr/">Réserver sur Airbnb</a><a class="btn clair" href="https://www.instagram.com/maison_de_vacances_kergoadic/" target="_blank" rel="noopener">Nous suivre</a></div>
+    </div></div>
+  </section>
+
+  <section id="venir" class="venir gut" aria-labelledby="t-ve">
+    <div class="in">
+      <figure style="margin:0">
+        <!--carte-->
+      </figure>
+      <div class="rv">
+        <h2 id="t-ve">Venir à Kergoadic</h2>
+        <span class="rule"></span>
+        <p>Lennon, au cœur du Finistère : à mi-chemin des deux côtes, à une heure de toutes les villes.</p>
+        <ul class="trajets" id="trajets">
+          <li data-v="Quimper" tabindex="0"><div><b>Quimper</b><small>Gare TGV</small></div><span>40 min · 40 km</span></li>
+          <li data-v="Morlaix" tabindex="0"><div><b>Morlaix</b><small>Gare TGV</small></div><span>50 min · 50 km</span></li>
+          <li data-v="Roscoff" tabindex="0"><div><b>Roscoff</b><small>Port, ferries vers l'Angleterre et l'Irlande</small></div><span>1 h · 70 km</span></li>
+          <li data-v="Brest" tabindex="0"><div><b>Brest</b><small>Aéroport et gare TGV</small></div><span>50 min · 60 km</span></li>
+          <li data-v="Rennes" tabindex="0"><div><b>Rennes</b><small>Aéroport et gare TGV</small></div><span>2 h · 190 km</span></li>
+        </ul>
+        <a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;destination=Lennon%2C%2029190">Préparer l'itinéraire</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot gut">
+  <div class="in">
+    <div class="brand">Kergoadic<small>Lennon · Finistère</small></div>
+    <div>Maison de Kergoadic<br>29190 Lennon, Bretagne</div>
+    <div><a href="https://www.instagram.com/maison_de_vacances_kergoadic/" target="_blank" rel="noopener">Instagram</a><br><span class="afournir">Contact : à compléter</span><br><small>Certaines photos sont des illustrations</small></div>
+  </div>
+</footer>
+
+<script>
+document.documentElement.classList.add('js');
+(function(){
+  var LAT=48.1967, LON=-3.8986, TZ='Europe/Paris';
+  var now=new Date();
+  function heure(d){return d.toLocaleTimeString('fr-FR',{timeZone:TZ,hour:'2-digit',minute:'2-digit'}).replace(':','h')}
+  // Lever et coucher du soleil (équation du lever de soleil)
+  function soleil(date){
+    var r=Math.PI/180, J=date.getTime()/864e5+2440587.5;
+    var n=Math.round(J-2451545.0009+LON/360);
+    var Js=2451545.0009-LON/360+n, M=(357.5291+0.98560028*(Js-2451545))%360;
+    var C=1.9148*Math.sin(M*r)+0.02*Math.sin(2*M*r)+0.0003*Math.sin(3*M*r);
+    var L=(M+C+180+102.9372)%360, Jt=Js+0.0053*Math.sin(M*r)-0.0069*Math.sin(2*L*r);
+    var d=Math.asin(Math.sin(L*r)*Math.sin(23.4397*r));
+    var w=Math.acos((Math.sin(-0.833*r)-Math.sin(LAT*r)*Math.sin(d))/(Math.cos(LAT*r)*Math.cos(d)))/r;
+    var t=function(j){return new Date((j-2440587.5)*864e5)};
+    return [t(Jt-w/360),t(Jt+w/360)];
+  }
+  var mois=+now.toLocaleDateString('en-US',{timeZone:TZ,month:'numeric'});
+  var s=mois>=3&&mois<=5?'printemps':mois>=6&&mois<=8?'ete':mois>=9&&mois<=11?'automne':'hiver';
+  var noms={printemps:'Printemps',ete:'Été',automne:'Automne',hiver:'Hiver'};
+  var sl=soleil(now);
+  document.getElementById('m-date').textContent=now.toLocaleDateString('fr-FR',{timeZone:TZ,weekday:'long',day:'numeric',month:'long'});
+  document.getElementById('m-saison').textContent=noms[s];
+  document.getElementById('m-lever').textContent=heure(sl[0]);
+  document.getElementById('m-coucher').textContent=heure(sl[1]);
+  var cs=document.querySelector('.saison[data-s="'+s+'"]'); if(cs) cs.classList.add('maintenant');
+
+  // Activités à proximité (distances depuis Lennon, approximatives)
+  var A=[
+    {t:"L'enclos paroissial de Pleyben",c:'patrimoine',km:5,d:"Son calvaire monumental du XVIe siècle compte parmi les plus beaux de Bretagne.",img:'img/chaumiere.jpg'},
+    {t:"Châteauneuf-du-Faou",c:'patrimoine',km:7,d:"Petite cité au-dessus de l'Aulne, son musée et ses marchés.",img:'img/longere.jpg'},
+    {t:"Le chemin de halage de l'Aulne",c:'balade',km:2,d:"Le canal de Nantes à Brest, à pied ou à vélo, d'écluse en écluse.",img:'img/landes.jpg'},
+    {t:"Boucle de Saint-Goazec",c:'balade',km:7,d:"9,5 km faciles entre bois et rivière, environ deux heures de marche.",img:'img/landes.jpg'},
+    {t:"Le domaine de Trévarez",c:'enfants',km:10,d:"Château rose, jardins et expositions toute l'année, à Saint-Goazec.",img:'img/manoir.jpg'},
+    {t:"Les Montagnes Noires",c:'balade',km:20,d:"Landes, ardoisières et points de vue sur tout le centre Bretagne.",img:'img/landes.jpg'},
+    {t:"Le lac Saint-Michel et les Monts d'Arrée",c:'balade',km:18,d:"Les crêtes, la tourbière et le Yeun Elez, l'endroit le plus sauvage de Bretagne.",img:'img/landes.jpg'},
+    {t:"Locronan",c:'patrimoine',km:25,d:"Petite cité de caractère, classée parmi les plus beaux villages de France.",img:'img/chaumiere.jpg'},
+    {t:"La plage de Pentrez",c:'mer',km:28,d:"Une longue plage de sable sur la baie de Douarnenez, à Saint-Nic.",img:'img/estran.jpg'},
+    {t:"Une crêperie à Saint-Nic",c:'gourmand',km:28,d:"Galette complète et bolée de cidre au retour de la plage.",img:'img/huitres-table.jpg'},
+    {t:"L'abbaye de Landévennec",c:'patrimoine',km:29,d:"Les ruines de l'abbaye au bord de l'Aulne maritime, et son musée.",img:'img/voilier.jpg'},
+    {t:"La presqu'île de Crozon",c:'mer',km:40,d:"Falaises, criques turquoise et pointes sauvages.",img:'img/estran.jpg'},
+    {t:"Quimper",c:'patrimoine',km:40,d:"La cathédrale, les faïenceries et les quais de l'Odet.",img:'img/chaumiere.jpg'},
+    {t:"Les marchés du coin",c:'gourmand',km:7,d:"Fruits, fromages, cidre et kouign-amann des producteurs locaux.",img:'img/huitres-table.jpg'}
+  ];
+  var cats={balade:'Balade',patrimoine:'Patrimoine',mer:'Mer',enfants:'En famille',gourmand:'Gourmand'};
+  A.sort(function(a,b){return a.km-b.km});
+  var ul=document.getElementById('acts');
+  A.forEach(function(a){
+    var li=document.createElement('li');li.className='act rv';li.dataset.c=a.c;
+    li.innerHTML='<span class="km">'+a.km+'<small>km</small></span><span class="cat">'+cats[a.c]+'</span><h3></h3><p></p>';
+    li.querySelector('h3').textContent=a.t;li.querySelector('p').textContent=a.d;ul.appendChild(li);
+  });
+  document.querySelectorAll('.filtres button').forEach(function(b){
+    b.addEventListener('click',function(){
+      document.querySelectorAll('.filtres button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});
+      var f=b.dataset.f;ul.querySelectorAll('.act').forEach(function(li){li.hidden=!(f==='tout'||li.dataset.c===f);li.classList.add('vu')});
+    });
+  });
+  // L'idée du jour : change chaque jour, et se feuillette
+  var jour=Math.floor((now.getTime()-now.getTimezoneOffset()*6e4)/864e5);
+  var i=jour%A.length;
+  function montre(k){
+    i=(k+A.length)%A.length;var a=A[i];
+    var img=document.getElementById('j-img');img.style.opacity=0;
+    setTimeout(function(){img.src=a.img;img.alt='Illustration : '+a.t;img.style.opacity=1},180);
+    document.getElementById('j-lbl').textContent=k===jour%A.length?"L'idée du jour":"Une autre idée";
+    document.getElementById('j-titre').textContent=a.t;
+    document.getElementById('j-dist').textContent=cats[a.c]+' · à '+a.km+' km';
+    document.getElementById('j-texte').textContent=a.d;
+    document.getElementById('j-pos').textContent=(i+1)+' / '+A.length;
+  }
+  montre(i);
+  document.getElementById('j-prec').onclick=function(){montre(i-1)};
+  document.getElementById('j-suiv').onclick=function(){montre(i+1)};
+
+  // Carte : routes qui se dessinent, survol des trajets
+  document.querySelectorAll('.carte .route').forEach(function(p){var l=p.getTotalLength();p.style.setProperty('--len',l);p.classList.add('dessine')});
+  document.querySelectorAll('#trajets li').forEach(function(li){
+    var r=document.querySelector('.carte .route[data-v="'+li.dataset.v+'"]');
+    function on(v){li.classList.toggle('on',v);if(r)r.classList.toggle('on',v)}
+    li.addEventListener('mouseenter',function(){on(true)});li.addEventListener('mouseleave',function(){on(false)});
+    li.addEventListener('focus',function(){on(true)});li.addEventListener('blur',function(){on(false)});
+  });
+
+  // Apparitions au défilement
+  var els=document.querySelectorAll('.rv,.carte .route');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('vu');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});
+    els.forEach(function(e){io.observe(e)});
+  } else els.forEach(function(e){e.classList.add('vu')});
+
+  // Menu : lien actif selon la section visible, et fermeture du menu mobile
+  var liens=document.querySelectorAll('.top nav > a[href^="#"]');
+  var secs=Array.prototype.map.call(liens,function(a){return document.querySelector(a.getAttribute('href'))});
+  addEventListener('scroll',function(){
+    var y=scrollY+120,k=-1;secs.forEach(function(s,j){if(s&&s.offsetTop<=y)k=j});
+    liens.forEach(function(a,j){if(j===k)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')});
+  },{passive:true});
+  document.querySelectorAll('.menu-liens a').forEach(function(a){a.addEventListener('click',function(){a.closest('details').open=false})});
+})();
+</script>
+</body>
+</html>
