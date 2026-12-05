@@ -220,6 +220,13 @@ h1,h2,h3{font-family:var(--display);font-weight:300;text-transform:uppercase;let
 .trajets span{color:var(--accent-txt);white-space:nowrap}
 .trajets small{display:block;font-size:14px}
 .venir .btn{margin-top:26px}
+.carte .pointe{fill:var(--laiton)}
+.carte .pointe2{fill:var(--encre)}
+.carte .route.arrivee{stroke:var(--encre);opacity:.7}
+.arriver{margin:22px 0 0;padding:14px 6px 0;font-size:15px;border-top:1px solid var(--encre);transition:background-color .2s var(--ease)}
+.arriver b{font-family:var(--display);font-weight:400;letter-spacing:.08em;text-transform:uppercase;margin-right:4px}
+.arriver:hover,.arriver:focus,.arriver.on{background:var(--blanc)}
+@media (max-width:620px){.carte text{font-size:20px}.carte .nom{font-size:22px}}
 
 footer.foot{background:var(--encre);color:var(--lin);font-size:15px}
 footer .in{max-width:1280px;margin:0 auto;display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px;padding-block:52px 70px}
@@ -291,8 +298,8 @@ footer a{color:var(--laiton)}
   <div class="in">
     <a class="brand" href="#accueil">Kergoadic<small>Lennon · Finistère</small></a>
     <nav aria-label="Navigation principale">
-      <a href="#maison">La maison</a><a href="#chambres">Chambres</a><a href="#attentions">Attentions</a><a href="#alentours">Alentours</a><a href="#jardins">Jardins</a><a href="#venir">Venir</a>
-      <details class="menu"><summary>Menu</summary><div class="menu-liens"><a href="#maison">La maison</a><a href="#chambres">Chambres</a><a href="#attentions">Les attentions</a><a href="#alentours">Alentours</a><a href="#jardins">Jardins</a><a href="#annee">Toute l'année</a><a href="#venir">Venir</a><a href="#reserver">Réserver</a></div></details>
+      <a href="#maison">La maison</a><a href="#chambres">Chambres</a><a href="#attentions">Attentions</a><a href="#alentours">Alentours</a><a href="#jardins">Jardins</a><a href="#venir">Rayonner</a>
+      <details class="menu"><summary>Menu</summary><div class="menu-liens"><a href="#maison">La maison</a><a href="#chambres">Chambres</a><a href="#attentions">Les attentions</a><a href="#alentours">Alentours</a><a href="#jardins">Jardins</a><a href="#annee">Toute l'année</a><a href="#venir">Rayonner</a><a href="#reserver">Réserver</a></div></details>
       <a class="btn" data-airbnb target="_blank" rel="noopener" href="https://www.airbnb.fr/">Réservez</a>
     </nav>
   </div>
@@ -523,15 +530,18 @@ footer a{color:var(--laiton)}
         <!--carte-->
       </figure>
       <div class="rv">
-        <h2 id="t-ve">Venir à Kergoadic</h2>
+        <h2 id="t-ve">Rayonner depuis Kergoadic</h2>
         <span class="rule"></span>
-        <p>Lennon, au cœur du Finistère : à mi-chemin des deux côtes, à moins d'une heure de Quimper, Brest et Roscoff.</p>
+        <p>Lennon est au cœur du Finistère : à mi-chemin des deux côtes, tout le département se découvre à la journée depuis la maison.</p>
         <ul class="trajets" id="trajets">
-          <li data-v="Quimper" tabindex="0"><div><b>Quimper</b><small>Gare TGV</small></div><span>40 min · 40 km</span></li>
-          <li data-v="Roscoff" tabindex="0"><div><b>Roscoff</b><small>Port, ferries vers l'Angleterre et l'Irlande</small></div><span>1 h · 70 km</span></li>
-          <li data-v="Brest" tabindex="0"><div><b>Brest</b><small>Aéroport et gare TGV</small></div><span>50 min · 60 km</span></li>
-          <li data-v="Rennes" tabindex="0"><div><b>Rennes</b><small>Aéroport et gare TGV</small></div><span>2 h · 190 km</span></li>
+          <li data-v="Huelgoat" tabindex="0"><div><b>Huelgoat</b><small>Forêt, chaos de rochers et grotte du Diable</small></div><span>35 min</span></li>
+          <li data-v="Locronan" tabindex="0"><div><b>Locronan</b><small>Village de granit, l'un des plus beaux de France</small></div><span>45 min</span></li>
+          <li data-v="Quimper" tabindex="0"><div><b>Quimper</b><small>Vieille ville, cathédrale et bords de l'Odet</small></div><span>40 min</span></li>
+          <li data-v="Crozon" tabindex="0"><div><b>Presqu'île de Crozon</b><small>Falaises, plages et pointes</small></div><span>55 min</span></li>
+          <li data-v="Brest" tabindex="0"><div><b>Brest</b><small>La rade, Océanopolis, le port</small></div><span>50 min</span></li>
+          <li data-v="Roscoff" tabindex="0"><div><b>Roscoff</b><small>Port de caractère et jardin exotique</small></div><span>1 h</span></li>
         </ul>
+        <p class="arriver" data-v="Rennes" tabindex="0"><b>Venir</b> depuis Rennes : 2 h par la N164 (190 km). Gares TGV à Quimper et Brest, aéroports à Brest et Rennes.</p>
         <a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;destination=Lennon%2C%2029190">Préparer l'itinéraire</a>
       </div>
     </div>
@@ -631,7 +641,7 @@ document.documentElement.classList.add('js');
 
   // Carte : routes qui se dessinent, survol des trajets
   document.querySelectorAll('.carte .route').forEach(function(p){var l=p.getTotalLength();p.style.setProperty('--len',l);p.classList.add('dessine')});
-  document.querySelectorAll('#trajets li').forEach(function(li){
+  document.querySelectorAll('#trajets li,.arriver').forEach(function(li){
     var r=document.querySelector('.carte .route[data-v="'+li.dataset.v+'"]');
     function on(v){li.classList.toggle('on',v);if(r)r.classList.toggle('on',v)}
     li.addEventListener('mouseenter',function(){on(true)});li.addEventListener('mouseleave',function(){on(false)});
