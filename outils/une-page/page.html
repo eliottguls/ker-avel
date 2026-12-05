@@ -125,15 +125,16 @@ h1,h2,h3{font-family:var(--display);font-weight:300;text-transform:uppercase;let
 
 /* alentours */
 .alentours{background:var(--blanc)}
-.jour{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:1.25fr 1fr;background:var(--laiton);color:var(--encre)}
+.jour{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:1.25fr 1fr;height:460px;background:var(--laiton);color:var(--encre)}
 .jour figure{margin:0;position:relative;min-height:420px;overflow:hidden}
 .jour figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .5s var(--ease),transform 6s linear}
-.jour .txt{padding:44px 40px;display:flex;flex-direction:column;justify-content:center}
+.jour .txt{padding:44px 40px 36px;display:flex;flex-direction:column;justify-content:flex-start;min-height:0;overflow:hidden}
 .jour .lbl{font-family:var(--display);font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--encre);font-weight:600}
 .jour h3{font-size:clamp(32px,3.4vw,48px);color:var(--blanc);margin-top:12px}
 .jour .dist{font-family:var(--display);color:var(--encre);letter-spacing:.08em;text-transform:uppercase;margin-top:10px}
-.jour p{margin:14px 0 0}
-.jour .nav{display:flex;gap:10px;margin-top:26px;align-items:center}
+.jour p{margin:14px 0 0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.jour h3{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.jour .nav{display:flex;gap:10px;margin-top:auto;padding-top:20px;align-items:center}
 .jour .nav button{width:44px;height:44px;border:1px solid var(--blanc);background:transparent;color:var(--blanc);font-size:20px;cursor:pointer}
 .jour .nav button:hover{background:var(--blanc);color:var(--encre)}
 .jour .nav span{font-size:14px;letter-spacing:.1em;margin-left:6px}
@@ -250,7 +251,9 @@ footer a{color:var(--laiton)}
   .acts{grid-template-columns:repeat(2,minmax(0,1fr))}
   .split,.book,.jour{grid-template-columns:1fr;min-height:0}
   .split > figure,.book > figure{min-height:64vh;order:0!important}
-  .jour figure{min-height:300px}
+  .jour{height:auto}
+  .jour figure{min-height:0;height:280px}
+  .jour .txt{height:360px}
   .split > figure:has(.facade){min-height:50vh}
   .split > figure img.facade{height:200%}
   .jardins-grille{grid-template-columns:1fr}
@@ -269,7 +272,8 @@ footer a{color:var(--laiton)}
   .act h3{font-size:16px}
   .act .cat{font-size:11px;padding:4px 8px}
   .head{padding-block:72px 44px}
-  .jour .txt{padding:32px 22px}
+  .jour .txt{padding:26px 22px 24px}
+  .jour h3{font-size:28px}
   .brand{font-size:17px;letter-spacing:.22em}
   .top .in{gap:10px}
   .top nav{gap:10px}
