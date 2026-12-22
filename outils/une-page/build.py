@@ -71,6 +71,18 @@ def seo(page):
     m+=[f'<script type="application/ld+json">{json.dumps(d,ensure_ascii=False)}</script>' for d in (gite,faq) if d.get("mainEntity",1)]
     return '\n'.join(m)
 
+def alentours(page):
+    """Écrit les cartes « Alentours » en HTML, à partir de la liste A du script, pour les robots qui n'exécutent pas JavaScript."""
+    cats={'balade':'Balade','patrimoine':'Patrimoine','mer':'Mer','enfants':'En famille','gourmand':'Gourmand'}
+    A=re.findall(r'\{t:"(.*?)",c:\'(\w+)\',km:(\d+),d:"(.*?)",img:\'([\w-]+)\'(,coeur:1)?\}',page)
+    assert A and len(A)==page.count('{t:"'), "liste des alentours illisible"
+    A.sort(key=lambda a:int(a[2]))
+    e=html.escape
+    li=''.join(f'<li class="act rv{" coeur" if a[5] else ""}" data-c="{a[1]}"><figure><img loading="lazy" alt="{e(a[0])}" src="img/alentours/{a[4]}.jpg">'
+               f'<span class="km">{a[2]} km</span><span class="cat">{cats[a[1]]}</span></figure><h3>{e(a[0],False)}</h3><p>{e(a[3],False)}</p></li>' for a in A)
+    return page.replace('<ul class="acts" id="acts"></ul>',f'<ul class="acts" id="acts">{li}</ul>')
+
+page=alentours(page)
 page=page.replace('<!--seo-->',seo(page))
 sortie=Path(sys.argv[3]); sortie.write_text(page)
 

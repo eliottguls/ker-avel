@@ -605,7 +605,8 @@ document.documentElement.classList.add('js');
   var cats={balade:'Balade',patrimoine:'Patrimoine',mer:'Mer',enfants:'En famille',gourmand:'Gourmand'};
   A.sort(function(a,b){return a.km-b.km});
   var ul=document.getElementById('acts');
-  A.forEach(function(a){
+  // les cartes sont déjà écrites dans la page par build.py (lisibles sans JavaScript) ; sinon on les crée
+  if(!ul.children.length)A.forEach(function(a){
     var li=document.createElement('li');li.className='act rv'+(a.coeur?' coeur':'');li.dataset.c=a.c;
     li.innerHTML='<figure><img loading="lazy" alt=""><span class="km">'+a.km+' km</span><span class="cat">'+cats[a.c]+'</span></figure><h3></h3><p></p>';
     var im=li.querySelector('img');im.src=a.img;im.alt=a.t;
