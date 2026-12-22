@@ -44,17 +44,17 @@ def seo(page):
             'chambre-tropicale.jpg','chambre-verte.jpg','chambre-plaid.jpg','salle-de-bain.jpg','bibliotheque.jpg')]
     oui=lambda n:{"@type":"LocationFeatureSpecification","name":n,"value":True}
     gite={"@context":"https://schema.org","@type":"VacationRental","@id":url+"#gite","name":"Maison de Kergoadic",
-      "alternateName":"Gîte de Kergoadic","url":url,"description":desc,"image":photos,
+      "alternateName":"Gîte de Kergoadic","identifier":"maison-de-kergoadic","url":url,"description":desc,"image":photos,
       "address":{"@type":"PostalAddress","streetAddress":"Kergoadic","addressLocality":"Lennon","postalCode":"29190",
                  "addressRegion":"Bretagne","addressCountry":"FR"},
       "geo":{"@type":"GeoCoordinates","latitude":48.204,"longitude":-3.923},
       "containedInPlace":{"@type":"AdministrativeArea","name":"Finistère"},
       "starRating":{"@type":"Rating","ratingValue":"4","author":{"@type":"Organization","name":"Gîtes de France"}},
       "checkinTime":"16:00","checkoutTime":"10:00","petsAllowed":False,"smokingAllowed":False,
-      "knowsLanguage":"fr","openingHoursSpecification":{"@type":"OpeningHoursSpecification","validFrom":"01-01","validThrough":"12-31"},
-      "amenityFeature":[oui(n) for n in ("Cheminée","Deux jardins","Terrasse","Cuisine équipée","Parking privé (2 places)","Internet par la fibre")],
+      "knowsLanguage":"fr",
+      "amenityFeature":[oui(n) for n in ("Cheminée","Deux jardins","Terrasse","Cuisine équipée","Parking privé (2 places)","Internet par la fibre","Lave-vaisselle","Lave-linge","Sèche-linge","Chaise haute sur demande")],
       "containsPlace":{"@type":"Accommodation","additionalType":"EntirePlace","name":"Maison de Kergoadic (maison entière)",
-        "numberOfBedrooms":3,"numberOfBathroomsTotal":2,"occupancy":{"@type":"QuantitativeValue","maxValue":6}},
+        "numberOfBedrooms":3,"bed":[{"@type":"BedDetails","typeOfBed":"Queen","numberOfBeds":2},{"@type":"BedDetails","typeOfBed":"Single","numberOfBeds":2}],"numberOfBathroomsTotal":2,"occupancy":{"@type":"QuantitativeValue","maxValue":6}},
       "sameAs":["https://www.instagram.com/maison_de_vacances_kergoadic/","https://guide-idhotes.fr/guide/184628-maison-de-kergoadic/",AIRBNB]}
     bloc=re.search(r'<section id="questions".*?</section>',page,re.S)
     qr=re.findall(r'<details><summary>(.*?)</summary><p>(.*?)</p></details>',bloc.group(0),re.S) if bloc else []
