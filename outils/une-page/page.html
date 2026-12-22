@@ -24,7 +24,7 @@
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:76px}
 body{background:var(--blanc);color:var(--encre);font-family:var(--body);font-weight:400;font-size:17px;line-height:1.7;margin:0;overflow-x:hidden}
-img{display:block;max-width:100%}
+img{display:block;max-width:100%;height:auto}
 a{color:inherit}
 .gut{padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
 h1,h2,h3{font-family:var(--display);font-weight:300;text-transform:uppercase;letter-spacing:.08em;text-wrap:balance;margin:0;line-height:1.04}
@@ -62,6 +62,7 @@ h1,h2,h3{font-family:var(--display);font-weight:300;text-transform:uppercase;let
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(23,32,39,.72) 0%,rgba(23,32,39,.18) 55%,transparent 100%)}
 .hero .in{position:relative;z-index:1;padding-block:0 10vh}
 .hero h1{font-size:clamp(44px,9vw,136px);letter-spacing:.14em;text-shadow:0 2px 40px rgba(0,0,0,.25)}
+.hero h1 small{display:block;font-size:clamp(17px,2.2vw,32px);letter-spacing:.24em;margin-right:-.24em;line-height:1.5}
 .hero .sub{font-size:clamp(16px,1.6vw,20px);text-shadow:0 1px 12px rgba(0,0,0,.35)}
 .annee{display:inline-block;margin-top:22px;border:1px solid rgba(255,255,255,.8);color:var(--blanc);background:rgba(47,46,46,.25);font-family:var(--display);font-size:15px;letter-spacing:.14em;text-transform:uppercase;padding:8px 16px}
 
@@ -305,7 +306,7 @@ footer a{color:var(--laiton)}
   <section class="hero gut" aria-label="Accueil">
     <img src="img/maison/jardin-enfants.jpg" alt="Enfants qui courent dans le grand jardin de la maison" fetchpriority="high">
     <div class="in">
-      <h1>Kergoadic</h1>
+      <h1><small>Gîte</small> Kergoadic <small>à Lennon</small></h1>
       <p class="sub">Une longère en pierre et son grand jardin, au cœur du Finistère</p>
       <span class="annee">Ouverte toute l'année</span>
     </div>
