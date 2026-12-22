@@ -3,14 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Maison de Kergoadic · gîte à Lennon, au cœur du Finistère</title>
-<meta name="description" content="La Maison de Kergoadic, longère en pierre et grand jardin à Lennon, au centre du Finistère. Ouverte toute l'année, à 40 minutes de Quimper et Brest.">
-<meta name="robots" content="noindex">
-<meta property="og:type" content="website">
-<meta property="og:title" content="Maison de Kergoadic · Lennon, Finistère">
-<meta property="og:description" content="Longère en pierre et grand jardin au cœur de la Bretagne, ouverte toute l'année.">
-<meta property="og:image" content="img/maison/jardin-enfants.jpg">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"VacationRental","name":"Maison de Kergoadic","description":"Longère en pierre avec grand jardin à Lennon, au centre du Finistère, ouverte toute l'année.","address":{"@type":"PostalAddress","addressLocality":"Lennon","postalCode":"29190","addressRegion":"Bretagne","addressCountry":"FR"},"geo":{"@type":"GeoCoordinates","latitude":48.1967,"longitude":-3.8986},"containsPlace":{"@type":"Accommodation","additionalType":"EntirePlace","amenityFeature":[{"@type":"LocationFeatureSpecification","name":"Jardin","value":true},{"@type":"LocationFeatureSpecification","name":"Terrasse","value":true},{"@type":"LocationFeatureSpecification","name":"Cuisine équipée","value":true}]}}</script>
+<title>Maison de Kergoadic · gîte 4 épis pour 6 à Lennon, Finistère</title>
+<meta name="description" content="Gîte 4 épis Gîtes de France à Lennon, au cœur du Finistère : longère de 1834, 3 chambres pour 6 personnes, cheminée et deux grands jardins. Ouvert toute l'année.">
+<!--seo-->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@300;400;600&family=Lora:ital,wght@0,400;0,500;1,400&display=swap">
@@ -610,7 +605,8 @@ document.documentElement.classList.add('js');
   var cats={balade:'Balade',patrimoine:'Patrimoine',mer:'Mer',enfants:'En famille',gourmand:'Gourmand'};
   A.sort(function(a,b){return a.km-b.km});
   var ul=document.getElementById('acts');
-  A.forEach(function(a){
+  // les cartes sont déjà écrites dans la page par build.py (lisibles sans JavaScript) ; sinon on les crée
+  if(!ul.children.length)A.forEach(function(a){
     var li=document.createElement('li');li.className='act rv'+(a.coeur?' coeur':'');li.dataset.c=a.c;
     li.innerHTML='<figure><img loading="lazy" alt=""><span class="km">'+a.km+' km</span><span class="cat">'+cats[a.c]+'</span></figure><h3></h3><p></p>';
     var im=li.querySelector('img');im.src=a.img;im.alt=a.t;

@@ -241,4 +241,4 @@ if __name__ == "__main__":
         if n != s:
             f.write_text(n, encoding="utf-8")
             print(f.relative_to(RACINE))
-    plan_du_site()
+    # robots.txt et sitemap.xml sont désormais écrits par outils/une-page/build.py (page unique)
