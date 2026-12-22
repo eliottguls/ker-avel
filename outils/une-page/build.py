@@ -1,5 +1,9 @@
-import json,sys
+import json,sys,re,html,datetime
 from pathlib import Path
+
+# Référencement : à changer le jour où le site a son propre nom de domaine
+DOMAINE="https://eliottguls.github.io/ker-avel"
+EN_LIGNE=True  # False remet la page en noindex (aperçu non référencé)
 d=json.loads(Path(sys.argv[1]).read_text())
 X0,Y0,S=62,32,2
 def f(p):return ((p[0]-X0)*S,(p[1]-Y0)*S)
@@ -27,4 +31,55 @@ for n,((x,y),a,dx,dy) in V.items():
 s.append(f'<g class="pin" transform="translate({P[0]} {P[1]})"><circle r="16" class="halo"/><path d="M0 0c-6-8-11-13-11-19a11 11 0 0 1 22 0c0 6-5 11-11 19z" transform="translate(0 -2)"/><circle cy="-21" r="4" class="oeil"/></g>')
 s.append(f'<text class="nom" x="{P[0]+18}" y="{P[1]+4}" text-anchor="start">Kergoadic</text><text x="{P[0]+18}" y="{P[1]+22}" text-anchor="start" style="font-size:12px">Lennon</text></svg>')
 page=Path(sys.argv[2]).read_text().replace('<!--carte-->',''.join(s))
-Path(sys.argv[3]).write_text(page)
+
+def texte(x):return re.sub(r'\s+',' ',html.unescape(re.sub(r'<[^>]+>','',x))).strip()
+def seo(page):
+    """Balises de référencement (Google et moteurs de réponse IA) tirées du contenu visible de la page."""
+    url=DOMAINE+'/'
+    titre=texte(re.search(r'<title>(.*?)</title>',page,re.S).group(1))
+    desc=html.unescape(re.search(r'<meta name="description" content="([^"]*)"',page).group(1))
+    photos=[url+'img/maison/'+n for n in ('jardin-enfants.jpg','facade.jpg','salon-cheminee.jpg','cuisine.jpg','terrasse.jpg',
+            'chambre-tropicale.jpg','chambre-verte.jpg','chambre-plaid.jpg','salle-de-bain.jpg','bibliotheque.jpg')]
+    oui=lambda n:{"@type":"LocationFeatureSpecification","name":n,"value":True}
+    gite={"@context":"https://schema.org","@type":"VacationRental","@id":url+"#gite","name":"Maison de Kergoadic",
+      "alternateName":"Gîte de Kergoadic","url":url,"description":desc,"image":photos,
+      "address":{"@type":"PostalAddress","streetAddress":"Kergoadic","addressLocality":"Lennon","postalCode":"29190",
+                 "addressRegion":"Bretagne","addressCountry":"FR"},
+      "geo":{"@type":"GeoCoordinates","latitude":48.204,"longitude":-3.923},
+      "containedInPlace":{"@type":"AdministrativeArea","name":"Finistère"},
+      "starRating":{"@type":"Rating","ratingValue":"4","author":{"@type":"Organization","name":"Gîtes de France"}},
+      "checkinTime":"16:00","checkoutTime":"10:00","petsAllowed":False,"smokingAllowed":False,
+      "knowsLanguage":"fr","openingHoursSpecification":{"@type":"OpeningHoursSpecification","validFrom":"01-01","validThrough":"12-31"},
+      "amenityFeature":[oui(n) for n in ("Cheminée","Deux jardins","Terrasse","Cuisine équipée","Parking privé (2 places)","Internet par la fibre")],
+      "containsPlace":{"@type":"Accommodation","additionalType":"EntirePlace","name":"Maison de Kergoadic (maison entière)",
+        "numberOfBedrooms":3,"numberOfBathroomsTotal":2,"occupancy":{"@type":"QuantitativeValue","maxValue":6}},
+      "sameAs":["https://www.instagram.com/maison_de_vacances_kergoadic/","https://guide-idhotes.fr/guide/184628-maison-de-kergoadic/"]}
+    bloc=re.search(r'<section id="questions".*?</section>',page,re.S)
+    qr=re.findall(r'<details><summary>(.*?)</summary><p>(.*?)</p></details>',bloc.group(0),re.S) if bloc else []
+    faq={"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":texte(q),
+         "acceptedAnswer":{"@type":"Answer","text":texte(r)}} for q,r in qr]}
+    e=lambda v:html.escape(v,quote=True)
+    m=['<meta name="robots" content="index, follow, max-image-preview:large">' if EN_LIGNE else '<meta name="robots" content="noindex">',
+       f'<link rel="canonical" href="{url}">',
+       '<meta property="og:type" content="website">','<meta property="og:site_name" content="Maison de Kergoadic">',
+       '<meta property="og:locale" content="fr_FR">',f'<meta property="og:url" content="{url}">',
+       f'<meta property="og:title" content="{e(titre)}">',f'<meta property="og:description" content="{e(desc)}">',
+       f'<meta property="og:image" content="{photos[0]}">','<meta property="og:image:width" content="1280">',
+       '<meta property="og:image:height" content="852">',
+       '<meta property="og:image:alt" content="Enfants qui courent dans le grand jardin de la maison de Kergoadic">',
+       '<meta name="twitter:card" content="summary_large_image">']
+    m+=[f'<script type="application/ld+json">{json.dumps(d,ensure_ascii=False)}</script>' for d in (gite,faq) if d.get("mainEntity",1)]
+    return '\n'.join(m)
+
+page=page.replace('<!--seo-->',seo(page))
+sortie=Path(sys.argv[3]); sortie.write_text(page)
+
+# robots.txt et sitemap.xml à la racine du site (la page unique seulement : les anciennes pistes restent en noindex)
+racine=sortie.parent
+(racine/'robots.txt').write_text(
+    "# Tous les robots sont bienvenus, y compris ceux des moteurs de réponse IA\n"
+    "# (OAI-SearchBot pour ChatGPT, Claude-SearchBot, PerplexityBot, Googlebot, Bingbot).\n"
+    "User-agent: *\nAllow: /\n\n"+f"Sitemap: {DOMAINE}/sitemap.xml\n")
+(racine/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n'
+    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+    f'  <url><loc>{DOMAINE}/</loc><lastmod>{datetime.date.today().isoformat()}</lastmod></url>\n</urlset>\n')

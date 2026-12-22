@@ -1,5 +1,5 @@
-# Les pages restent en noindex tant que EN_LIGNE = False dans outils/site.py.
-# À la mise en production, ce fichier doit être servi à la racine du nom de domaine.
+# Tous les robots sont bienvenus, y compris ceux des moteurs de réponse IA
+# (OAI-SearchBot pour ChatGPT, Claude-SearchBot, PerplexityBot, Googlebot, Bingbot).
 User-agent: *
 Allow: /
 
