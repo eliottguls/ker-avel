@@ -4,6 +4,8 @@ from pathlib import Path
 # Référencement : à changer le jour où le site a son propre nom de domaine
 DOMAINE="https://eliottguls.github.io/ker-avel"
 EN_LIGNE=True  # False remet la page en noindex (aperçu non référencé)
+# Annonce ouverte par les boutons de réservation (liens data-airbnb de page.html)
+AIRBNB="https://www.airbnb.fr/rooms/941916957817573977"
 d=json.loads(Path(sys.argv[1]).read_text())
 X0,Y0,S=62,32,2
 def f(p):return ((p[0]-X0)*S,(p[1]-Y0)*S)
@@ -53,7 +55,7 @@ def seo(page):
       "amenityFeature":[oui(n) for n in ("Cheminée","Deux jardins","Terrasse","Cuisine équipée","Parking privé (2 places)","Internet par la fibre")],
       "containsPlace":{"@type":"Accommodation","additionalType":"EntirePlace","name":"Maison de Kergoadic (maison entière)",
         "numberOfBedrooms":3,"numberOfBathroomsTotal":2,"occupancy":{"@type":"QuantitativeValue","maxValue":6}},
-      "sameAs":["https://www.instagram.com/maison_de_vacances_kergoadic/","https://guide-idhotes.fr/guide/184628-maison-de-kergoadic/"]}
+      "sameAs":["https://www.instagram.com/maison_de_vacances_kergoadic/","https://guide-idhotes.fr/guide/184628-maison-de-kergoadic/",AIRBNB]}
     bloc=re.search(r'<section id="questions".*?</section>',page,re.S)
     qr=re.findall(r'<details><summary>(.*?)</summary><p>(.*?)</p></details>',bloc.group(0),re.S) if bloc else []
     faq={"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":texte(q),
@@ -82,7 +84,41 @@ def alentours(page):
                f'<span class="km">{a[2]} km</span><span class="cat">{cats[a[1]]}</span></figure><h3>{e(a[0],False)}</h3><p>{e(a[3],False)}</p></li>' for a in A)
     return page.replace('<ul class="acts" id="acts"></ul>',f'<ul class="acts" id="acts">{li}</ul>')
 
-page=alentours(page)
+def reserver(page):
+    """Boutons de réservation : l'annonce de la maison, pas l'accueil d'Airbnb."""
+    page,n=re.subn(r'(<a [^>]*data-airbnb[^>]*href=")[^"]*"',lambda m:m.group(1)+AIRBNB+'"',page)
+    assert n, "aucun bouton de réservation"
+    return page
+
+def sans_provisoire(page):
+    """En ligne, retire ce qui attend encore les infos de la maison (class="afournir") et le bandeau « Aperçu ».
+    Les zones restent dans page.html : une fois remplies, retirer la classe pour les publier."""
+    page=page.replace('<div class="apercu">Aperçu · zones hachurées à compléter</div>\n','')
+    page=re.sub(r'\s*<details><summary>[^<]*</summary><ol class="afournir">.*?</ol></details>','',page,flags=re.S)
+    page=re.sub(r'<span class="afournir">[^<]*</span>(<br>)?','',page)
+    assert 'class="afournir"' not in page and 'à compléter' not in page, "texte provisoire encore visible"
+    return page
+
+def taille_jpeg(f):
+    """Largeur et hauteur d'un JPEG, sans dépendance."""
+    b=f.read_bytes();i=2
+    while i<len(b):
+        c,l=b[i+1],int.from_bytes(b[i+2:i+4],'big')
+        if c in (0xC0,0xC1,0xC2):return int.from_bytes(b[i+7:i+9],'big'),int.from_bytes(b[i+5:i+7],'big')
+        i+=2+l
+    raise ValueError(f)
+def dimensions(page,racine):
+    """Déclare la taille des photos, pour que la page ne bouge pas pendant le chargement."""
+    def m(x):
+        jpg=racine/x.group(1);l,h=taille_jpeg(jpg)
+        src=x.group(1)[:-3]+'webp' if jpg.with_suffix('.webp').exists() else x.group(1)  # version légère si elle existe
+        return f'src="{src}" width="{l}" height="{h}"'
+    corps=page.index('<body>');fin=page.index('<script>',corps)
+    return page[:corps]+re.sub(r'(?<= )src="(img/[^"]+\.jpg)"',m,page[corps:fin])+page[fin:]
+
+page=reserver(alentours(page))
+if EN_LIGNE:page=sans_provisoire(page)
+page=dimensions(page,Path(sys.argv[3]).resolve().parent)
 page=page.replace('<!--seo-->',seo(page))
 sortie=Path(sys.argv[3]); sortie.write_text(page)
 
